@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openppa"
+version = "1.0.0"
+description = "Automated EDA flow execution, regression testing and PPA reporting with Yosys and OpenROAD"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+    "pandas>=2.1",
+    "plotly>=5.18",
+    "streamlit>=1.37",
+    "Jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+openppa = "openppa.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["openppa*"]
+
+[tool.setuptools.package-data]
+openppa = ["templates/*.j2", "flow/tcl/*.tcl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["eda: runs the real EDA flow in Docker (slow; skipped when Docker is unavailable)"]

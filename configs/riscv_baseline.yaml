@@ -1,0 +1,27 @@
+# Second benchmark (optional): the single-cycle RV32I core from ~/Documents/RISC-V-main.
+# Memories and the register file are flip-flop arrays, so this design is much
+# larger than the FIFO. Only change from the original RTL: top_riscv exposes
+# pc_out and instr_out (see designs/riscv/README.md).
+design_name: riscv
+label: baseline
+description: Single-cycle RV32I core (32x32 register file and data memory in flip-flops)
+top_module: top_riscv
+verilog_files:
+  - ../designs/riscv/rtl/top_riscv.v
+  - ../designs/riscv/rtl/instruction_fetch_unit.v
+  - ../designs/riscv/rtl/INSTRUCTION_MEMORY.v
+  - ../designs/riscv/rtl/control_unit.v
+  - ../designs/riscv/rtl/imm_gen.v
+  - ../designs/riscv/rtl/data_path.v
+  - ../designs/riscv/rtl/register_file.v
+  - ../designs/riscv/rtl/alu.v
+  - ../designs/riscv/rtl/data_memory.v
+clock_port: clk
+clock_period: 10.0          # ns
+platform: nangate45
+run_synthesis: true
+run_physical_design: true
+implementation:
+  core_utilization: 40
+  place_density: 0.60
+timeout_minutes: 120

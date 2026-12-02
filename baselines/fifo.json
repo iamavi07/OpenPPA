@@ -1,0 +1,912 @@
+{
+  "run_id": "fifo-baseline",
+  "run_dir": "/Volumes/workplace/OpenPPA/runs/fifo-baseline",
+  "design_name": "fifo",
+  "label": "baseline",
+  "top_module": "fifo_system_top",
+  "platform": "nangate45",
+  "clock_period_ns": 10.0,
+  "config_file": "/Volumes/workplace/OpenPPA/configs/fifo_baseline.yaml",
+  "config": {
+    "design_name": "fifo",
+    "top_module": "fifo_system_top",
+    "verilog_files": [
+      "/Volumes/workplace/OpenPPA/designs/fifo/baseline/rtl/sync_fifo.v",
+      "/Volumes/workplace/OpenPPA/designs/fifo/baseline/rtl/fifo_system_top.v"
+    ],
+    "clock_period": 10.0,
+    "platform": "nangate45",
+    "clock_port": "clk",
+    "clock_name": "core_clock",
+    "io_delay_fraction": 0.2,
+    "run_synthesis": true,
+    "run_physical_design": true,
+    "implementation": {
+      "core_utilization": 40.0,
+      "place_density": 0.6
+    },
+    "include_dirs": [],
+    "verilog_defines": [],
+    "top_parameters": {
+      "WIDTH": 8,
+      "DEPTH": 16
+    },
+    "sdc_file": null,
+    "orfs_vars": {},
+    "timeout_minutes": 60.0,
+    "label": "baseline",
+    "description": "16 x 8 synchronous FIFO, count register drives full/empty",
+    "source_file": "/Volumes/workplace/OpenPPA/configs/fifo_baseline.yaml"
+  },
+  "status": "completed",
+  "backend": "docker",
+  "tool_versions": {
+    "orfs_image": "openroad/orfs:latest",
+    "orfs_image_id": "sha256:b7be8a1b7be7",
+    "yosys": "0.68+post"
+  },
+  "started_at": "2026-12-01T08:31:59+00:00",
+  "finished_at": "2026-12-01T08:33:25+00:00",
+  "runtime_s": 85.7,
+  "stages": [
+    {
+      "key": "synthesis",
+      "label": "Synthesis",
+      "tool": "Yosys",
+      "description": "RTL elaboration, logic synthesis and technology mapping to a gate-level netlist",
+      "status": "completed",
+      "started_at": "2026-12-01T08:32:00+00:00",
+      "runtime_s": 11.8,
+      "log": "console/1_synthesis.log",
+      "error": null
+    },
+    {
+      "key": "floorplan",
+      "label": "Floorplanning",
+      "tool": "OpenROAD",
+      "description": "Core and die size from the target utilization, IO pins, tap cells, power grid",
+      "status": "completed",
+      "started_at": "2026-12-01T08:32:11+00:00",
+      "runtime_s": 12.4,
+      "log": "console/2_floorplan.log",
+      "error": null
+    },
+    {
+      "key": "placement",
+      "label": "Placement",
+      "tool": "OpenROAD",
+      "description": "Global and detailed placement of the standard cells, timing-driven resizing",
+      "status": "completed",
+      "started_at": "2026-12-01T08:32:24+00:00",
+      "runtime_s": 18.7,
+      "log": "console/3_placement.log",
+      "error": null
+    },
+    {
+      "key": "cts",
+      "label": "CTS",
+      "tool": "OpenROAD",
+      "description": "Clock tree synthesis and post-CTS timing repair",
+      "status": "completed",
+      "started_at": "2026-12-01T08:32:43+00:00",
+      "runtime_s": 6.9,
+      "log": "console/4_cts.log",
+      "error": null
+    },
+    {
+      "key": "routing",
+      "label": "Routing",
+      "tool": "OpenROAD",
+      "description": "Global and detailed routing (TritonRoute), router DRC check",
+      "status": "completed",
+      "started_at": "2026-12-01T08:32:49+00:00",
+      "runtime_s": 19.5,
+      "log": "console/5_routing.log",
+      "error": null
+    },
+    {
+      "key": "finish",
+      "label": "Timing analysis & GDSII",
+      "tool": "OpenROAD / OpenSTA",
+      "description": "Parasitic extraction, final static timing analysis and power report, GDSII",
+      "status": "completed",
+      "started_at": "2026-12-01T08:33:09+00:00",
+      "runtime_s": 14.1,
+      "log": "console/6_finish.log",
+      "error": null
+    }
+  ],
+  "metrics": {
+    "clock_period_ns": 10.0,
+    "synth_cell_area_um2": 1282.39,
+    "synth_cell_count": 516,
+    "cell_area_um2": 1320.96,
+    "cell_count": 613,
+    "sequential_cells": 141,
+    "wns_ns": 7.27448,
+    "tns_ns": 0.0,
+    "setup_violations": 0,
+    "hold_violations": 0,
+    "critical_path_ns": 0.7255,
+    "routing_violations": 0,
+    "power_mw": 0.278112
+  },
+  "metric_stage": "final",
+  "metric_sources": {
+    "clock_period_ns": "configuration",
+    "synth_cell_area_um2": "1_synth.json",
+    "synth_cell_count": "1_synth.json",
+    "cell_area_um2": "6_report.json",
+    "cell_count": "6_report.json",
+    "sequential_cells": "6_report.json",
+    "wns_ns": "6_report.json",
+    "tns_ns": "6_report.json",
+    "setup_violations": "6_report.json",
+    "hold_violations": "6_report.json",
+    "critical_path_ns": "6_finish.rpt",
+    "routing_violations": "5_2_route.json",
+    "power_mw": "6_report.json"
+  },
+  "timing_paths": {
+    "setup": [
+      {
+        "startpoint": "u_fifo.rd_ptr[1]$_DFFE_PN0P_/Q",
+        "endpoint": "dout[1]",
+        "slack_ns": 7.274479,
+        "arrival_ns": 0.725521,
+        "points": [
+          {
+            "pin": "u_fifo.rd_ptr[1]$_DFFE_PN0P_/Q",
+            "cell": "DFFR_X1",
+            "arrival_ns": 0.243269
+          },
+          {
+            "pin": "place37/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 0.243384
+          },
+          {
+            "pin": "place37/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 0.375124
+          },
+          {
+            "pin": "place36/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.377046
+          },
+          {
+            "pin": "place36/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.516682
+          },
+          {
+            "pin": "_619_/S",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.519803
+          },
+          {
+            "pin": "_619_/Z",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.582182
+          },
+          {
+            "pin": "_620_/B",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.582198
+          },
+          {
+            "pin": "_620_/Z",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.641063
+          },
+          {
+            "pin": "_624_/A2",
+            "cell": "AOI22_X1",
+            "arrival_ns": 0.64111
+          },
+          {
+            "pin": "_624_/ZN",
+            "cell": "AOI22_X1",
+            "arrival_ns": 0.682298
+          },
+          {
+            "pin": "_632_/A1",
+            "cell": "NAND2_X1",
+            "arrival_ns": 0.682429
+          },
+          {
+            "pin": "_632_/ZN",
+            "cell": "NAND2_X1",
+            "arrival_ns": 0.700544
+          },
+          {
+            "pin": "output18/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.700659
+          },
+          {
+            "pin": "output18/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.725517
+          },
+          {
+            "pin": "dout[1]",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.725521
+          }
+        ]
+      },
+      {
+        "startpoint": "u_fifo.rd_ptr[1]$_DFFE_PN0P_/Q",
+        "endpoint": "dout[4]",
+        "slack_ns": 7.275044,
+        "arrival_ns": 0.724956,
+        "points": [
+          {
+            "pin": "u_fifo.rd_ptr[1]$_DFFE_PN0P_/Q",
+            "cell": "DFFR_X1",
+            "arrival_ns": 0.243269
+          },
+          {
+            "pin": "place37/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 0.243384
+          },
+          {
+            "pin": "place37/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 0.375124
+          },
+          {
+            "pin": "place36/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.377046
+          },
+          {
+            "pin": "place36/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.516682
+          },
+          {
+            "pin": "_574_/S",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.520017
+          },
+          {
+            "pin": "_574_/Z",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.582386
+          },
+          {
+            "pin": "_575_/B",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.582402
+          },
+          {
+            "pin": "_575_/Z",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.641249
+          },
+          {
+            "pin": "_579_/A2",
+            "cell": "AOI22_X1",
+            "arrival_ns": 0.64131
+          },
+          {
+            "pin": "_579_/ZN",
+            "cell": "AOI22_X1",
+            "arrival_ns": 0.68372
+          },
+          {
+            "pin": "_587_/A1",
+            "cell": "NAND2_X1",
+            "arrival_ns": 0.683898
+          },
+          {
+            "pin": "_587_/ZN",
+            "cell": "NAND2_X1",
+            "arrival_ns": 0.700319
+          },
+          {
+            "pin": "output21/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.70038
+          },
+          {
+            "pin": "output21/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.724952
+          },
+          {
+            "pin": "dout[4]",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.724956
+          }
+        ]
+      },
+      {
+        "startpoint": "u_fifo.rd_ptr[1]$_DFFE_PN0P_/Q",
+        "endpoint": "dout[0]",
+        "slack_ns": 7.275822,
+        "arrival_ns": 0.724179,
+        "points": [
+          {
+            "pin": "u_fifo.rd_ptr[1]$_DFFE_PN0P_/Q",
+            "cell": "DFFR_X1",
+            "arrival_ns": 0.243269
+          },
+          {
+            "pin": "place37/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 0.243384
+          },
+          {
+            "pin": "place37/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 0.375124
+          },
+          {
+            "pin": "place36/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.377046
+          },
+          {
+            "pin": "place36/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.516682
+          },
+          {
+            "pin": "_634_/S",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.519463
+          },
+          {
+            "pin": "_634_/Z",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.582253
+          },
+          {
+            "pin": "_635_/B",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.582285
+          },
+          {
+            "pin": "_635_/Z",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.640616
+          },
+          {
+            "pin": "_639_/A2",
+            "cell": "AOI22_X1",
+            "arrival_ns": 0.640659
+          },
+          {
+            "pin": "_639_/ZN",
+            "cell": "AOI22_X1",
+            "arrival_ns": 0.681296
+          },
+          {
+            "pin": "_647_/A1",
+            "cell": "NAND2_X1",
+            "arrival_ns": 0.681427
+          },
+          {
+            "pin": "_647_/ZN",
+            "cell": "NAND2_X1",
+            "arrival_ns": 0.698601
+          },
+          {
+            "pin": "output17/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.698697
+          },
+          {
+            "pin": "output17/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.724166
+          },
+          {
+            "pin": "dout[0]",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.724179
+          }
+        ]
+      },
+      {
+        "startpoint": "u_fifo.rd_ptr[1]$_DFFE_PN0P_/Q",
+        "endpoint": "dout[2]",
+        "slack_ns": 7.276632,
+        "arrival_ns": 0.723368,
+        "points": [
+          {
+            "pin": "u_fifo.rd_ptr[1]$_DFFE_PN0P_/Q",
+            "cell": "DFFR_X1",
+            "arrival_ns": 0.243269
+          },
+          {
+            "pin": "place37/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 0.243384
+          },
+          {
+            "pin": "place37/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 0.375124
+          },
+          {
+            "pin": "place36/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.377046
+          },
+          {
+            "pin": "place36/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.516682
+          },
+          {
+            "pin": "_614_/S",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.517821
+          },
+          {
+            "pin": "_614_/Z",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.580034
+          },
+          {
+            "pin": "_615_/B",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.580047
+          },
+          {
+            "pin": "_615_/Z",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.638191
+          },
+          {
+            "pin": "_616_/B1",
+            "cell": "AOI22_X1",
+            "arrival_ns": 0.638211
+          },
+          {
+            "pin": "_616_/ZN",
+            "cell": "AOI22_X1",
+            "arrival_ns": 0.681335
+          },
+          {
+            "pin": "_617_/A2",
+            "cell": "NAND2_X1",
+            "arrival_ns": 0.681392
+          },
+          {
+            "pin": "_617_/ZN",
+            "cell": "NAND2_X1",
+            "arrival_ns": 0.699219
+          },
+          {
+            "pin": "output19/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.699313
+          },
+          {
+            "pin": "output19/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.723367
+          },
+          {
+            "pin": "dout[2]",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.723368
+          }
+        ]
+      },
+      {
+        "startpoint": "u_fifo.rd_ptr[1]$_DFFE_PN0P_/Q",
+        "endpoint": "dout[7]",
+        "slack_ns": 7.276702,
+        "arrival_ns": 0.723298,
+        "points": [
+          {
+            "pin": "u_fifo.rd_ptr[1]$_DFFE_PN0P_/Q",
+            "cell": "DFFR_X1",
+            "arrival_ns": 0.243269
+          },
+          {
+            "pin": "place37/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 0.243384
+          },
+          {
+            "pin": "place37/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 0.375124
+          },
+          {
+            "pin": "place36/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.377046
+          },
+          {
+            "pin": "place36/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.516682
+          },
+          {
+            "pin": "_828_/S",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.518031
+          },
+          {
+            "pin": "_828_/Z",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.580353
+          },
+          {
+            "pin": "_829_/B",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.580378
+          },
+          {
+            "pin": "_829_/Z",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.641167
+          },
+          {
+            "pin": "_830_/B1",
+            "cell": "AOI22_X1",
+            "arrival_ns": 0.641316
+          },
+          {
+            "pin": "_830_/ZN",
+            "cell": "AOI22_X1",
+            "arrival_ns": 0.684713
+          },
+          {
+            "pin": "_838_/A1",
+            "cell": "NAND2_X1",
+            "arrival_ns": 0.684793
+          },
+          {
+            "pin": "_838_/ZN",
+            "cell": "NAND2_X1",
+            "arrival_ns": 0.698946
+          },
+          {
+            "pin": "output24/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.698976
+          },
+          {
+            "pin": "output24/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.723288
+          },
+          {
+            "pin": "dout[7]",
+            "cell": "BUF_X1",
+            "arrival_ns": 0.723298
+          }
+        ]
+      },
+      {
+        "startpoint": "rst_n",
+        "endpoint": "u_fifo.wr_ptr[3]$_DFFE_PN0P_/RN",
+        "slack_ns": 8.067009,
+        "arrival_ns": 2.082129,
+        "points": [
+          {
+            "pin": "rst_n",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.0
+          },
+          {
+            "pin": "input10/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.000024
+          },
+          {
+            "pin": "input10/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.08091
+          },
+          {
+            "pin": "u_fifo.wr_ptr[3]$_DFFE_PN0P_/RN",
+            "cell": "DFFR_X1",
+            "arrival_ns": 2.082129
+          }
+        ]
+      },
+      {
+        "startpoint": "rst_n",
+        "endpoint": "u_fifo.wr_ptr[2]$_DFFE_PN0P_/RN",
+        "slack_ns": 8.067037,
+        "arrival_ns": 2.082107,
+        "points": [
+          {
+            "pin": "rst_n",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.0
+          },
+          {
+            "pin": "input10/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.000024
+          },
+          {
+            "pin": "input10/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.08091
+          },
+          {
+            "pin": "u_fifo.wr_ptr[2]$_DFFE_PN0P_/RN",
+            "cell": "DFFR_X1",
+            "arrival_ns": 2.082107
+          }
+        ]
+      },
+      {
+        "startpoint": "rst_n",
+        "endpoint": "u_fifo.wr_ptr[0]$_DFFE_PN0P_/RN",
+        "slack_ns": 8.067551,
+        "arrival_ns": 2.081725,
+        "points": [
+          {
+            "pin": "rst_n",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.0
+          },
+          {
+            "pin": "input10/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.000024
+          },
+          {
+            "pin": "input10/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.08091
+          },
+          {
+            "pin": "u_fifo.wr_ptr[0]$_DFFE_PN0P_/RN",
+            "cell": "DFFR_X1",
+            "arrival_ns": 2.081725
+          }
+        ]
+      },
+      {
+        "startpoint": "rst_n",
+        "endpoint": "u_fifo.wr_ptr[1]$_DFFE_PN0P_/RN",
+        "slack_ns": 8.067732,
+        "arrival_ns": 2.081514,
+        "points": [
+          {
+            "pin": "rst_n",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.0
+          },
+          {
+            "pin": "input10/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.000024
+          },
+          {
+            "pin": "input10/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.08091
+          },
+          {
+            "pin": "u_fifo.wr_ptr[1]$_DFFE_PN0P_/RN",
+            "cell": "DFFR_X1",
+            "arrival_ns": 2.081514
+          }
+        ]
+      },
+      {
+        "startpoint": "rst_n",
+        "endpoint": "u_fifo.level[3]$_DFFE_PN0P_/RN",
+        "slack_ns": 8.068588,
+        "arrival_ns": 2.082326,
+        "points": [
+          {
+            "pin": "rst_n",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.0
+          },
+          {
+            "pin": "input10/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.000024
+          },
+          {
+            "pin": "input10/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.08091
+          },
+          {
+            "pin": "u_fifo.level[3]$_DFFE_PN0P_/RN",
+            "cell": "DFFR_X1",
+            "arrival_ns": 2.082326
+          }
+        ]
+      }
+    ],
+    "hold": [
+      {
+        "startpoint": "u_fifo.rd_ptr[0]$_DFFE_PN0P_/QN",
+        "endpoint": "u_fifo.rd_ptr[0]$_DFFE_PN0P_/D",
+        "slack_ns": 0.095138,
+        "arrival_ns": 0.205076,
+        "points": [
+          {
+            "pin": "u_fifo.rd_ptr[0]$_DFFE_PN0P_/QN",
+            "cell": "DFFR_X1",
+            "arrival_ns": 0.170272
+          },
+          {
+            "pin": "_666_/A",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.170307
+          },
+          {
+            "pin": "_666_/Z",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.20504
+          },
+          {
+            "pin": "u_fifo.rd_ptr[0]$_DFFE_PN0P_/D",
+            "cell": "DFFR_X1",
+            "arrival_ns": 0.205076
+          }
+        ]
+      },
+      {
+        "startpoint": "u_fifo.level[0]$_DFFE_PN0P_/QN",
+        "endpoint": "u_fifo.level[0]$_DFFE_PN0P_/D",
+        "slack_ns": 0.109684,
+        "arrival_ns": 0.219738,
+        "points": [
+          {
+            "pin": "u_fifo.level[0]$_DFFE_PN0P_/QN",
+            "cell": "DFFR_X1",
+            "arrival_ns": 0.182661
+          },
+          {
+            "pin": "_658_/A",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.18276
+          },
+          {
+            "pin": "_658_/Z",
+            "cell": "MUX2_X1",
+            "arrival_ns": 0.219721
+          },
+          {
+            "pin": "u_fifo.level[0]$_DFFE_PN0P_/D",
+            "cell": "DFFR_X1",
+            "arrival_ns": 0.219738
+          }
+        ]
+      },
+      {
+        "startpoint": "u_fifo.rd_ptr[3]$_DFFE_PN0P_/Q",
+        "endpoint": "u_fifo.rd_ptr[3]$_DFFE_PN0P_/D",
+        "slack_ns": 0.116199,
+        "arrival_ns": 0.227496,
+        "points": [
+          {
+            "pin": "u_fifo.rd_ptr[3]$_DFFE_PN0P_/Q",
+            "cell": "DFFR_X1",
+            "arrival_ns": 0.20086
+          },
+          {
+            "pin": "_874_/A",
+            "cell": "XNOR2_X1",
+            "arrival_ns": 0.201001
+          },
+          {
+            "pin": "_874_/ZN",
+            "cell": "XNOR2_X1",
+            "arrival_ns": 0.227459
+          },
+          {
+            "pin": "u_fifo.rd_ptr[3]$_DFFE_PN0P_/D",
+            "cell": "DFFR_X1",
+            "arrival_ns": 0.227496
+          }
+        ]
+      },
+      {
+        "startpoint": "rst_n",
+        "endpoint": "u_fifo.level[0]$_DFFE_PN0P_/RN",
+        "slack_ns": 1.716872,
+        "arrival_ns": 2.081946,
+        "points": [
+          {
+            "pin": "rst_n",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.0
+          },
+          {
+            "pin": "input10/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.000024
+          },
+          {
+            "pin": "input10/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.08091
+          },
+          {
+            "pin": "u_fifo.level[0]$_DFFE_PN0P_/RN",
+            "cell": "DFFR_X1",
+            "arrival_ns": 2.081946
+          }
+        ]
+      },
+      {
+        "startpoint": "rst_n",
+        "endpoint": "u_fifo.level[1]$_DFFE_PN0P_/RN",
+        "slack_ns": 1.716884,
+        "arrival_ns": 2.081971,
+        "points": [
+          {
+            "pin": "rst_n",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.0
+          },
+          {
+            "pin": "input10/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.000024
+          },
+          {
+            "pin": "input10/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.08091
+          },
+          {
+            "pin": "u_fifo.level[1]$_DFFE_PN0P_/RN",
+            "cell": "DFFR_X1",
+            "arrival_ns": 2.081971
+          }
+        ]
+      },
+      {
+        "startpoint": "rst_n",
+        "endpoint": "u_fifo.level[2]$_DFFE_PN0P_/RN",
+        "slack_ns": 1.717012,
+        "arrival_ns": 2.082061,
+        "points": [
+          {
+            "pin": "rst_n",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.0
+          },
+          {
+            "pin": "input10/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.000024
+          },
+          {
+            "pin": "input10/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.08091
+          },
+          {
+            "pin": "u_fifo.level[2]$_DFFE_PN0P_/RN",
+            "cell": "DFFR_X1",
+            "arrival_ns": 2.082061
+          }
+        ]
+      }
+    ],
+    "parasitics": "spef"
+  },
+  "notes": [
+    "Power is an OpenSTA estimate at the typical corner with default switching activity; it is not measured silicon power."
+  ],
+  "error": null,
+  "gds": "/Volumes/workplace/OpenPPA/runs/fifo-baseline/results/nangate45/fifo/base/6_final.gds",
+  "baseline_name": "fifo",
+  "baseline_saved_at": "2026-12-01T08:33:25+00:00"
+}

@@ -1,0 +1,21 @@
+# Design B: the modified FIFO (wrap-bit pointers, registered full/empty, no count register).
+# Same design_name as the baseline, so `openppa check` compares it with the "fifo" baseline.
+design_name: fifo
+label: modified
+description: 16 x 8 synchronous FIFO, wrap-bit pointers and registered full/empty flags
+top_module: fifo_system_top
+verilog_files:
+  - ../designs/fifo/modified/rtl/sync_fifo.v
+  - ../designs/fifo/modified/rtl/fifo_system_top.v
+top_parameters:
+  WIDTH: 8
+  DEPTH: 16
+clock_port: clk
+clock_period: 10.0          # ns
+platform: nangate45
+run_synthesis: true
+run_physical_design: true
+implementation:
+  core_utilization: 40      # percent
+  place_density: 0.60
+timeout_minutes: 60

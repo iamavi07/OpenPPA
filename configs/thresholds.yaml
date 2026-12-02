@@ -1,0 +1,25 @@
+# Regression thresholds used by `openppa compare` / `openppa check` and the dashboard.
+#
+# A metric is flagged for review when the new run is WORSE than the baseline
+# by more than its limit:
+#   max_increase_pct  - for metrics where lower is better (% of the baseline value)
+#   max_increase      - same, as an absolute amount (counts)
+#   max_decrease      - for metrics where higher is better, absolute (ns)
+# Slack uses absolute limits because a percentage of a slack close to zero
+# is meaningless (0.01 ns -> 0.02 ns would be "+100%").
+thresholds:
+  cell_area_um2:       {max_increase_pct: 10}
+  cell_count:          {max_increase_pct: 10}
+  critical_path_ns:    {max_increase_pct: 5}
+  wns_ns:              {max_decrease: 0.05}
+  tns_ns:              {max_decrease: 0.10}
+  setup_violations:    {max_increase: 0}
+  hold_violations:     {max_increase: 0}
+  routing_violations:  {max_increase: 0}
+  power_mw:            {max_increase_pct: 15}     # estimate; see README
+
+# Conditions that make the comparison FAIL outright instead of "review".
+fail_on:
+  flow_failure: true            # the new run did not complete every stage
+  new_timing_violations: true   # baseline met timing (WNS >= 0), new run does not
+  new_routing_violations: true  # baseline was DRC-clean after routing, new run is not

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenPPA report – riscv-baseline</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 1100px; margin: 0 auto; padding: 24px; color: #222; }
+  h1 { margin-bottom: 2px; } h2 { border-bottom: 2px solid #e6e6e6; padding-bottom: 4px; margin-top: 34px; }
+  .muted { color: #777; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; }
+  th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; } td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 10px; font-weight: 600; font-size: 13px; }
+  .completed, .PASS, .improved { background: #e3f6e8; color: #1b6e33; }
+  .failed, .timeout, .FAIL, .degraded { background: #fde4e4; color: #a12121; }
+  .REVIEW, .cancelled, .running { background: #fff4d6; color: #8a5a00; }
+  .skipped, .pending, .unchanged, .changed, .n\/a { background: #eef0f2; color: #555; }
+  .status-banner { font-size: 20px; padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  .box { background: #fff8e1; border-left: 4px solid #ffb300; padding: 10px 14px; margin: 10px 0; }
+  .fail-box { background: #fdecec; border-left: 4px solid #d32f2f; padding: 10px 14px; margin: 10px 0; }
+  .bar { height: 16px; border-radius: 3px; } .bar.b { background: #90a4ae; } .bar.n { background: #42a5f5; }
+  code, pre { background: #f4f4f4; border-radius: 3px; } pre { padding: 8px; overflow-x: auto; font-size: 12px; }
+  tr.regression td { background: #fff1f1; }
+</style>
+</head>
+<body>
+<h1>OpenPPA engineering report</h1>
+<div class="muted">run <b>riscv-baseline</b> · generated 2026-12-01 09:13 UTC · OpenPPA 1.0.0</div>
+
+
+
+<h2>1. Design information</h2>
+<table>
+  <tr><th>Design</th><td>riscv (baseline)</td>
+      <th>Top module</th><td>top_riscv</td></tr>
+  <tr><th>Platform</th><td>nangate45</td><th>Target clock period</th><td>10.0 ns
+      (100.0 MHz)</td></tr>
+  <tr><th>Verilog files</th><td colspan="3"><code>top_riscv.v</code> <code>instruction_fetch_unit.v</code> <code>INSTRUCTION_MEMORY.v</code> <code>control_unit.v</code> <code>imm_gen.v</code> <code>data_path.v</code> <code>register_file.v</code> <code>alu.v</code> <code>data_memory.v</code> </td></tr>
+  
+  <tr><th>Implementation settings</th><td colspan="3">core_utilization=40.0 place_density=0.6 </td></tr>
+  <tr><th>Flow</th><td colspan="3">synthesis on,
+      physical design on · backend docker
+      · tools orfs_image=openroad/orfs:latest orfs_image_id=sha256:b7be8a1b7be7 yosys=0.68+post </td></tr>
+  <tr><th>Description</th><td colspan="3">Single-cycle RV32I core (32x32 register file and data memory in flip-flops)</td></tr>
+</table>
+
+<h2>2. EDA flow stages and execution status</h2>
+<p>Overall status: <span class="badge completed">completed</span>
+  · started 2026-12-01T09:06:28+00:00 · total runtime 301.8 s</p>
+
+<table>
+  <tr><th>#</th><th>Stage</th><th>Tool</th><th>What happens</th><th>Status</th><th>Runtime</th></tr>
+  
+  <tr><td>1</td><td>Synthesis</td><td>Yosys</td><td>RTL elaboration, logic synthesis and technology mapping to a gate-level netlist</td>
+      <td><span class="badge completed">completed</span></td><td class="num">55.4 s</td></tr>
+  
+  <tr><td>2</td><td>Floorplanning</td><td>OpenROAD</td><td>Core and die size from the target utilization, IO pins, tap cells, power grid</td>
+      <td><span class="badge completed">completed</span></td><td class="num">13.9 s</td></tr>
+  
+  <tr><td>3</td><td>Placement</td><td>OpenROAD</td><td>Global and detailed placement of the standard cells, timing-driven resizing</td>
+      <td><span class="badge completed">completed</span></td><td class="num">40.5 s</td></tr>
+  
+  <tr><td>4</td><td>CTS</td><td>OpenROAD</td><td>Clock tree synthesis and post-CTS timing repair</td>
+      <td><span class="badge completed">completed</span></td><td class="num">13.9 s</td></tr>
+  
+  <tr><td>5</td><td>Routing</td><td>OpenROAD</td><td>Global and detailed routing (TritonRoute), router DRC check</td>
+      <td><span class="badge completed">completed</span></td><td class="num">141.7 s</td></tr>
+  
+  <tr><td>6</td><td>Timing analysis &amp; GDSII</td><td>OpenROAD / OpenSTA</td><td>Parasitic extraction, final static timing analysis and power report, GDSII</td>
+      <td><span class="badge completed">completed</span></td><td class="num">32.2 s</td></tr>
+  
+</table>
+
+<h2>3. Extracted PPA metrics</h2>
+<p class="muted">Metrics stage: <b>final</b>. Units: area µm², time ns, power mW.</p>
+<table>
+  <tr><th>Metric</th><th>Value</th><th>Meaning</th><th>Source</th></tr>
+  
+  <tr><td>Cell area</td><td class="num">24,896 µm²</td>
+      <td>Total standard-cell area (OpenROAD report_design_area; filler cells excluded)</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>Cell count</td><td class="num">14,776</td>
+      <td>Standard-cell instances (filler cells excluded)</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>Sequential cells</td><td class="num">2,080</td>
+      <td>Flip-flops and latches</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>Critical path delay</td><td class="num">4.068 ns</td>
+      <td>Data arrival time at the endpoint of the worst setup path</td><td><code>6_finish.rpt</code></td></tr>
+  
+  <tr><td>WNS</td><td class="num">6.131 ns</td>
+      <td>Worst setup slack over all paths; negative means a timing violation</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>TNS</td><td class="num">0 ns</td>
+      <td>Sum of negative setup slack over violating endpoints (0 if none)</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>Setup violations</td><td class="num">0</td>
+      <td>Endpoints with negative setup slack</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>Hold violations</td><td class="num">0</td>
+      <td>Endpoints with negative hold slack</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>Clock period</td><td class="num">10 ns</td>
+      <td>Target clock constraint</td><td><code>configuration</code></td></tr>
+  
+  <tr><td>Routing violations</td><td class="num">0</td>
+      <td>DRC violations left after detailed routing (TritonRoute)</td><td><code>5_2_route.json</code></td></tr>
+  
+  <tr><td>Power (estimate)</td><td class="num">3.516 mW</td>
+      <td>OpenSTA report_power, typical corner, default switching activity. An estimate, not measured power</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>Cell area after synthesis</td><td class="num">24,861 µm²</td>
+      <td>Yosys netlist area</td><td><code>1_synth.json</code></td></tr>
+  
+  <tr><td>Cell count after synthesis</td><td class="num">14,573</td>
+      <td>Yosys netlist instances</td><td><code>1_synth.json</code></td></tr>
+  
+</table>
+<div class="box">Power is an OpenSTA estimate at the typical corner with default switching activity; it is not measured silicon power.</div>
+
+<h2>4. Timing analysis</h2>
+
+
+<p>Worst setup paths (parasitics: spef). Slack = required time − arrival time;
+negative slack is a violation.</p>
+<table>
+  <tr><th>#</th><th>Startpoint</th><th>Endpoint</th><th>Arrival (ns)</th><th>Slack (ns)</th><th>Logic stages</th></tr>
+  
+  <tr><td>1</td><td><code>reset</code></td><td><code>dpu.rfu.reg_mem[31][27]$_SDFFCE_PN0P_/D</code></td>
+      <td class="num">4.068</td><td class="num">6.131</td>
+      <td class="num">34</td></tr>
+  
+  <tr><td>2</td><td><code>reset</code></td><td><code>dpu.rfu.reg_mem[30][27]$_SDFFCE_PN0P_/D</code></td>
+      <td class="num">4.068</td><td class="num">6.132</td>
+      <td class="num">34</td></tr>
+  
+  <tr><td>3</td><td><code>reset</code></td><td><code>dpu.rfu.reg_mem[17][27]$_SDFFCE_PN0P_/D</code></td>
+      <td class="num">4.067</td><td class="num">6.132</td>
+      <td class="num">34</td></tr>
+  
+  <tr><td>4</td><td><code>reset</code></td><td><code>dpu.rfu.reg_mem[2][27]$_SDFFCE_PN0P_/D</code></td>
+      <td class="num">4.067</td><td class="num">6.132</td>
+      <td class="num">34</td></tr>
+  
+  <tr><td>5</td><td><code>reset</code></td><td><code>dpu.rfu.reg_mem[3][27]$_SDFFCE_PN0P_/D</code></td>
+      <td class="num">4.067</td><td class="num">6.133</td>
+      <td class="num">34</td></tr>
+  
+</table>
+<h3>Critical path detail</h3>
+<table>
+  <tr><th>Pin</th><th>Cell</th><th>Arrival (ns)</th></tr>
+  <tr><td><code>reset</code></td><td>BUF_X1</td><td class="num">2</td></tr><tr><td><code>input1/A</code></td><td>BUF_X1</td><td class="num">2</td></tr><tr><td><code>input1/Z</code></td><td>BUF_X1</td><td class="num">2.044</td></tr><tr><td><code>_15385_/A</code></td><td>AOI211_X2</td><td class="num">2.046</td></tr><tr><td><code>_15385_/ZN</code></td><td>AOI211_X2</td><td class="num">2.131</td></tr><tr><td><code>_15424_/A2</code></td><td>AND2_X1</td><td class="num">2.131</td></tr><tr><td><code>_15424_/ZN</code></td><td>AND2_X1</td><td class="num">2.198</td></tr><tr><td><code>_16101_/A3</code></td><td>OAI33_X1</td><td class="num">2.199</td></tr><tr><td><code>_16101_/ZN</code></td><td>OAI33_X1</td><td class="num">2.245</td></tr><tr><td><code>_16103_/A2</code></td><td>NOR2_X4</td><td class="num">2.245</td></tr><tr><td><code>_16103_/ZN</code></td><td>NOR2_X4</td><td class="num">2.389</td></tr><tr><td><code>_16104_/A</code></td><td>INV_X4</td><td class="num">2.392</td></tr><tr><td><code>_16104_/ZN</code></td><td>INV_X4</td><td class="num">2.456</td></tr><tr><td><code>_27105_/B</code></td><td>HA_X1</td><td class="num">2.458</td></tr><tr><td><code>_27105_/CO</code></td><td>HA_X1</td><td class="num">2.513</td></tr><tr><td><code>_26933_/A</code></td><td>FA_X1</td><td class="num">2.513</td></tr><tr><td><code>_26933_/CO</code></td><td>FA_X1</td><td class="num">2.593</td></tr><tr><td><code>_18992_/A2</code></td><td>OR2_X1</td><td class="num">2.593</td></tr><tr><td><code>_18992_/ZN</code></td><td>OR2_X1</td><td class="num">2.646</td></tr><tr><td><code>_18993_/B2</code></td><td>AOI21_X1</td><td class="num">2.646</td></tr><tr><td><code>_18993_/ZN</code></td><td>AOI21_X1</td><td class="num">2.7</td></tr><tr><td><code>_19434_/B2</code></td><td>OAI21_X1</td><td class="num">2.7</td></tr><tr><td><code>_19434_/ZN</code></td><td>OAI21_X1</td><td class="num">2.726</td></tr><tr><td><code>_19435_/B2</code></td><td>AOI21_X1</td><td class="num">2.726</td></tr><tr><td><code>_19435_/ZN</code></td><td>AOI21_X1</td><td class="num">2.771</td></tr><tr><td><code>_19436_/B2</code></td><td>OAI21_X1</td><td class="num">2.771</td></tr><tr><td><code>_19436_/ZN</code></td><td>OAI21_X1</td><td class="num">2.8</td></tr><tr><td><code>_19437_/B2</code></td><td>AOI22_X1</td><td class="num">2.8</td></tr><tr><td><code>_19437_/ZN</code></td><td>AOI22_X1</td><td class="num">2.884</td></tr><tr><td><code>_19438_/B2</code></td><td>AOI21_X1</td><td class="num">2.884</td></tr><tr><td><code>_19438_/ZN</code></td><td>AOI21_X1</td><td class="num">2.922</td></tr><tr><td><code>_19441_/C1</code></td><td>OAI211_X2</td><td class="num">2.922</td></tr><tr><td><code>_19441_/ZN</code></td><td>OAI211_X2</td><td class="num">2.958</td></tr><tr><td><code>_19453_/A2</code></td><td>NAND4_X1</td><td class="num">2.958</td></tr><tr><td><code>_19453_/ZN</code></td><td>NAND4_X1</td><td class="num">2.99</td></tr><tr><td><code>_19465_/A1</code></td><td>NAND3_X1</td><td class="num">2.99</td></tr><tr><td><code>_19465_/ZN</code></td><td>NAND3_X1</td><td class="num">3.016</td></tr><tr><td><code>_19471_/A</code></td><td>OAI221_X1</td><td class="num">3.016</td></tr><tr><td><code>_19471_/ZN</code></td><td>OAI221_X1</td><td class="num">3.056</td></tr><tr><td><code>_19473_/B1</code></td><td>OAI21_X1</td><td class="num">3.056</td></tr><tr><td><code>_19473_/ZN</code></td><td>OAI21_X1</td><td class="num">3.086</td></tr><tr><td><code>_19474_/A2</code></td><td>AND2_X1</td><td class="num">3.086</td></tr><tr><td><code>_19474_/ZN</code></td><td>AND2_X1</td><td class="num">3.119</td></tr><tr><td><code>_19478_/A1</code></td><td>OR2_X1</td><td class="num">3.119</td></tr><tr><td><code>_19478_/ZN</code></td><td>OR2_X1</td><td class="num">3.151</td></tr><tr><td><code>_19479_/A4</code></td><td>NAND4_X2</td><td class="num">3.151</td></tr><tr><td><code>_19479_/ZN</code></td><td>NAND4_X2</td><td class="num">3.269</td></tr><tr><td><code>_22188_/A1</code></td><td>NOR2_X2</td><td class="num">3.277</td></tr><tr><td><code>_22188_/ZN</code></td><td>NOR2_X2</td><td class="num">3.425</td></tr><tr><td><code>place915/A</code></td><td>BUF_X2</td><td class="num">3.428</td></tr><tr><td><code>place915/Z</code></td><td>BUF_X2</td><td class="num">3.556</td></tr><tr><td><code>place914/A</code></td><td>BUF_X2</td><td class="num">3.561</td></tr><tr><td><code>place914/Z</code></td><td>BUF_X2</td><td class="num">3.634</td></tr><tr><td><code>_22637_/B1</code></td><td>AOI221_X1</td><td class="num">3.64</td></tr><tr><td><code>_22637_/ZN</code></td><td>AOI221_X1</td><td class="num">3.678</td></tr><tr><td><code>_22642_/B2</code></td><td>OAI21_X1</td><td class="num">3.678</td></tr><tr><td><code>_22642_/ZN</code></td><td>OAI21_X1</td><td class="num">3.715</td></tr><tr><td><code>_22643_/A4</code></td><td>NAND4_X1</td><td class="num">3.716</td></tr><tr><td><code>_22643_/ZN</code></td><td>NAND4_X1</td><td class="num">3.857</td></tr><tr><td><code>_22645_/B1</code></td><td>OAI21_X1</td><td class="num">3.864</td></tr><tr><td><code>_22645_/ZN</code></td><td>OAI21_X1</td><td class="num">3.949</td></tr><tr><td><code>_22699_/A1</code></td><td>NOR2_X1</td><td class="num">3.949</td></tr><tr><td><code>_22699_/ZN</code></td><td>NOR2_X1</td><td class="num">3.989</td></tr><tr><td><code>max_cap1260/A</code></td><td>BUF_X2</td><td class="num">3.989</td></tr><tr><td><code>max_cap1260/Z</code></td><td>BUF_X2</td><td class="num">4.036</td></tr><tr><td><code>_26676_/B2</code></td><td>OAI21_X1</td><td class="num">4.037</td></tr><tr><td><code>_26676_/ZN</code></td><td>OAI21_X1</td><td class="num">4.068</td></tr><tr><td><code>dpu.rfu.reg_mem[31][27]$_SDFFCE_PN0P_/D</code></td><td>DFF_X1</td><td class="num">4.068</td></tr>
+</table>
+
+
+<h3>Worst hold paths</h3>
+<table><tr><th>Startpoint</th><th>Endpoint</th><th>Slack (ns)</th></tr>
+<tr><td><code>dpu.rfu.reg_mem[19][23]$_SDFFCE_PN0P_/Q</code></td><td><code>dpu.rfu.reg_mem[19][23]$_SDFFCE_PN0P_/D</code></td><td class="num">0.1041</td></tr><tr><td><code>dpu.rfu.reg_mem[18][23]$_SDFFCE_PN0P_/Q</code></td><td><code>dpu.rfu.reg_mem[18][23]$_SDFFCE_PN0P_/D</code></td><td class="num">0.1041</td></tr><tr><td><code>dpu.rfu.reg_mem[19][17]$_SDFFCE_PN0P_/Q</code></td><td><code>dpu.rfu.reg_mem[19][17]$_SDFFCE_PN0P_/D</code></td><td class="num">0.1046</td></tr>
+</table>
+
+
+
+
+
+<p class="muted" style="margin-top:40px">Every number in this report was extracted from the reports written by Yosys,
+OpenROAD and OpenSTA (OpenROAD-flow-scripts) for this run. Run directory: <code>/Volumes/workplace/OpenPPA/runs/riscv-baseline</code></p>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenPPA report – {{ run.run_id }}</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 1100px; margin: 0 auto; padding: 24px; color: #222; }
+  h1 { margin-bottom: 2px; } h2 { border-bottom: 2px solid #e6e6e6; padding-bottom: 4px; margin-top: 34px; }
+  .muted { color: #777; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; }
+  th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; } td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 10px; font-weight: 600; font-size: 13px; }
+  .completed, .PASS, .improved { background: #e3f6e8; color: #1b6e33; }
+  .failed, .timeout, .FAIL, .degraded { background: #fde4e4; color: #a12121; }
+  .REVIEW, .cancelled, .running { background: #fff4d6; color: #8a5a00; }
+  .skipped, .pending, .unchanged, .changed, .n\/a { background: #eef0f2; color: #555; }
+  .status-banner { font-size: 20px; padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  .box { background: #fff8e1; border-left: 4px solid #ffb300; padding: 10px 14px; margin: 10px 0; }
+  .fail-box { background: #fdecec; border-left: 4px solid #d32f2f; padding: 10px 14px; margin: 10px 0; }
+  .bar { height: 16px; border-radius: 3px; } .bar.b { background: #90a4ae; } .bar.n { background: #42a5f5; }
+  code, pre { background: #f4f4f4; border-radius: 3px; } pre { padding: 8px; overflow-x: auto; font-size: 12px; }
+  tr.regression td { background: #fff1f1; }
+</style>
+</head>
+<body>
+<h1>OpenPPA engineering report</h1>
+<div class="muted">run <b>{{ run.run_id }}</b> · generated {{ generated }} · OpenPPA {{ version }}</div>
+
+{% if cmp %}
+<div class="status-banner {{ cmp.status }}">Regression check: <b>{{ cmp.status }}</b>
+  — new run <code>{{ cmp.new_id }}</code> vs baseline <code>{{ cmp.baseline_id }}</code></div>
+{% endif %}
+
+<h2>1. Design information</h2>
+<table>
+  <tr><th>Design</th><td>{{ run.design_name }}{% if run.label %} ({{ run.label }}){% endif %}</td>
+      <th>Top module</th><td>{{ run.top_module }}</td></tr>
+  <tr><th>Platform</th><td>{{ run.platform }}</td><th>Target clock period</th><td>{{ run.clock_period_ns }} ns
+      ({{ "%.1f"|format(1000 / run.clock_period_ns) }} MHz)</td></tr>
+  <tr><th>Verilog files</th><td colspan="3">{% for f in run.config.verilog_files %}<code>{{ f.split('/')[-1] }}</code> {% endfor %}</td></tr>
+  {% if run.config.top_parameters %}<tr><th>Top parameters</th><td colspan="3">{% for k, v in run.config.top_parameters.items() %}{{ k }}={{ v }} {% endfor %}</td></tr>{% endif %}
+  <tr><th>Implementation settings</th><td colspan="3">{% for k, v in run.config.implementation.items() %}{{ k }}={{ v }} {% else %}platform defaults{% endfor %}</td></tr>
+  <tr><th>Flow</th><td colspan="3">synthesis {{ "on" if run.config.run_synthesis else "off" }},
+      physical design {{ "on" if run.config.run_physical_design else "off" }} · backend {{ run.backend }}
+      · tools {% for k, v in run.tool_versions.items() %}{{ k }}={{ v }} {% endfor %}</td></tr>
+  {% if run.config.description %}<tr><th>Description</th><td colspan="3">{{ run.config.description }}</td></tr>{% endif %}
+</table>
+
+<h2>2. EDA flow stages and execution status</h2>
+<p>Overall status: <span class="badge {{ run.status }}">{{ run.status }}</span>
+  · started {{ run.started_at }} · total runtime {{ run.runtime_s|fmt("s") }}</p>
+{% if run.error %}<div class="fail-box"><b>Error:</b><pre>{{ run.error }}</pre></div>{% endif %}
+<table>
+  <tr><th>#</th><th>Stage</th><th>Tool</th><th>What happens</th><th>Status</th><th>Runtime</th></tr>
+  {% for s in run.stages %}
+  <tr><td>{{ loop.index }}</td><td>{{ s.label }}</td><td>{{ s.tool }}</td><td>{{ s.description }}</td>
+      <td><span class="badge {{ s.status }}">{{ s.status }}</span></td><td class="num">{{ s.runtime_s|fmt("s") }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>3. Extracted PPA metrics</h2>
+<p class="muted">Metrics stage: <b>{{ run.metric_stage }}</b>. Units: area µm², time ns, power mW.</p>
+<table>
+  <tr><th>Metric</th><th>Value</th><th>Meaning</th><th>Source</th></tr>
+  {% for k in report_metrics %}{% if k in run.metrics %}
+  <tr><td>{{ metrics[k].label }}</td><td class="num">{{ run.metrics[k]|fmt(metrics[k].unit) }}</td>
+      <td>{{ metrics[k].description }}</td><td><code>{{ run.metric_sources.get(k, '') }}</code></td></tr>
+  {% endif %}{% endfor %}
+</table>
+{% for n in run.notes %}<div class="box">{{ n }}</div>{% endfor %}
+
+<h2>4. Timing analysis</h2>
+{% set setup = run.timing_paths.get('setup', []) %}
+{% if setup %}
+<p>Worst setup paths (parasitics: {{ run.timing_paths.get('parasitics') }}). Slack = required time − arrival time;
+negative slack is a violation.</p>
+<table>
+  <tr><th>#</th><th>Startpoint</th><th>Endpoint</th><th>Arrival (ns)</th><th>Slack (ns)</th><th>Logic stages</th></tr>
+  {% for p in setup %}
+  <tr><td>{{ loop.index }}</td><td><code>{{ p.startpoint }}</code></td><td><code>{{ p.endpoint }}</code></td>
+      <td class="num">{{ p.arrival_ns|fmt }}</td><td class="num">{{ p.slack_ns|fmt }}</td>
+      <td class="num">{{ (p.points|length) // 2 }}</td></tr>
+  {% endfor %}
+</table>
+<h3>Critical path detail</h3>
+<table>
+  <tr><th>Pin</th><th>Cell</th><th>Arrival (ns)</th></tr>
+  {% for pt in setup[0].points %}<tr><td><code>{{ pt.pin }}</code></td><td>{{ pt.cell }}</td><td class="num">{{ pt.arrival_ns|fmt }}</td></tr>{% endfor %}
+</table>
+{% set hold = run.timing_paths.get('hold', []) %}
+{% if hold %}
+<h3>Worst hold paths</h3>
+<table><tr><th>Startpoint</th><th>Endpoint</th><th>Slack (ns)</th></tr>
+{% for p in hold %}<tr><td><code>{{ p.startpoint }}</code></td><td><code>{{ p.endpoint }}</code></td><td class="num">{{ p.slack_ns|fmt }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+{% else %}<p class="muted">No timing paths were extracted.</p>{% endif %}
+
+{% if cmp %}
+<h2>5. Baseline versus new comparison</h2>
+<p>Baseline <code>{{ cmp.baseline_id }}</code>{% if baseline and baseline.label %} ({{ baseline.label }}){% endif %}
+ ({{ cmp.baseline_status }}) → new <code>{{ cmp.new_id }}</code> ({{ cmp.new_status }}).</p>
+<table>
+  <tr><th>Metric</th><th>Baseline</th><th>New version</th><th>Change</th><th>Result</th><th>Threshold</th></tr>
+  {% for c in cmp.changes %}{% if c.direction != 'n/a' or c.metric in ['cell_area_um2','cell_count','critical_path_ns','wns_ns','tns_ns'] %}
+  <tr class="{{ 'regression' if c.regression else '' }}">
+    <td>{{ c.label }}</td><td class="num">{{ c.baseline|fmt(c.unit) }}</td><td class="num">{{ c.new|fmt(c.unit) }}</td>
+    <td class="num">{% if c.delta_pct is not none %}{{ "%+.1f"|format(c.delta_pct) }}%{% elif c.delta is not none %}{{ "%+.4g"|format(c.delta) }} {{ c.unit }}{% else %}–{% endif %}</td>
+    <td><span class="badge {{ c.direction }}">{{ c.direction }}</span>{% if c.regression %} <b>REGRESSION</b>{% endif %}</td>
+    <td>{{ c.limit or '–' }}</td></tr>
+  {% endif %}{% endfor %}
+</table>
+{% if bars %}
+<h3>Baseline (grey) vs new (blue)</h3>
+<table>
+{% for b in bars %}
+  <tr><td style="width:180px">{{ b.label }}</td><td>
+    <div class="bar b" style="width: {{ b.bw }}%"></div><div class="muted">{{ b.b|fmt(b.unit) }}</div>
+    <div class="bar n" style="width: {{ b.nw }}%"></div><div class="muted">{{ b.n|fmt(b.unit) }}</div></td></tr>
+{% endfor %}
+</table>
+{% endif %}
+<h3>Automated findings</h3>
+<ul>{% for f in cmp.findings %}<li>{{ f }}</li>{% endfor %}</ul>
+
+<h2>6. Regression warnings</h2>
+{% for f in cmp.failures %}<div class="fail-box"><b>FAIL:</b> {{ f }}</div>{% endfor %}
+{% for r in cmp.regressions %}<div class="box"><b>Flagged for review:</b> {{ r }}</div>{% endfor %}
+{% for w in cmp.warnings %}<div class="box">{{ w }}</div>{% endfor %}
+{% if not cmp.failures and not cmp.regressions and not cmp.warnings %}<p>No regressions or warnings.</p>{% endif %}
+{% endif %}
+
+<p class="muted" style="margin-top:40px">Every number in this report was extracted from the reports written by Yosys,
+OpenROAD and OpenSTA (OpenROAD-flow-scripts) for this run. Run directory: <code>{{ run.run_dir }}</code></p>
+</body>
+</html>

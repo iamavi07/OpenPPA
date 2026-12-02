@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenPPA report – fifo-modified-depth32</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 1100px; margin: 0 auto; padding: 24px; color: #222; }
+  h1 { margin-bottom: 2px; } h2 { border-bottom: 2px solid #e6e6e6; padding-bottom: 4px; margin-top: 34px; }
+  .muted { color: #777; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; }
+  th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f3f5f7; } td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 10px; font-weight: 600; font-size: 13px; }
+  .completed, .PASS, .improved { background: #e3f6e8; color: #1b6e33; }
+  .failed, .timeout, .FAIL, .degraded { background: #fde4e4; color: #a12121; }
+  .REVIEW, .cancelled, .running { background: #fff4d6; color: #8a5a00; }
+  .skipped, .pending, .unchanged, .changed, .n\/a { background: #eef0f2; color: #555; }
+  .status-banner { font-size: 20px; padding: 12px 16px; border-radius: 8px; margin: 12px 0; }
+  .box { background: #fff8e1; border-left: 4px solid #ffb300; padding: 10px 14px; margin: 10px 0; }
+  .fail-box { background: #fdecec; border-left: 4px solid #d32f2f; padding: 10px 14px; margin: 10px 0; }
+  .bar { height: 16px; border-radius: 3px; } .bar.b { background: #90a4ae; } .bar.n { background: #42a5f5; }
+  code, pre { background: #f4f4f4; border-radius: 3px; } pre { padding: 8px; overflow-x: auto; font-size: 12px; }
+  tr.regression td { background: #fff1f1; }
+</style>
+</head>
+<body>
+<h1>OpenPPA engineering report</h1>
+<div class="muted">run <b>fifo-modified-depth32</b> · generated 2026-12-01 09:13 UTC · OpenPPA 1.0.0</div>
+
+
+<div class="status-banner REVIEW">Regression check: <b>REVIEW</b>
+  — new run <code>fifo-modified-depth32</code> vs baseline <code>fifo-baseline</code></div>
+
+
+<h2>1. Design information</h2>
+<table>
+  <tr><th>Design</th><td>fifo (depth32)</td>
+      <th>Top module</th><td>fifo_system_top</td></tr>
+  <tr><th>Platform</th><td>nangate45</td><th>Target clock period</th><td>10.0 ns
+      (100.0 MHz)</td></tr>
+  <tr><th>Verilog files</th><td colspan="3"><code>sync_fifo.v</code> <code>fifo_system_top.v</code> </td></tr>
+  <tr><th>Top parameters</th><td colspan="3">WIDTH=8 DEPTH=32 </td></tr>
+  <tr><th>Implementation settings</th><td colspan="3">core_utilization=40.0 place_density=0.6 </td></tr>
+  <tr><th>Flow</th><td colspan="3">synthesis on,
+      physical design on · backend docker
+      · tools orfs_image=openroad/orfs:latest orfs_image_id=sha256:b7be8a1b7be7 yosys=0.68+post </td></tr>
+  <tr><th>Description</th><td colspan="3">16 x 8 synchronous FIFO, wrap-bit pointers and registered full/empty flags</td></tr>
+</table>
+
+<h2>2. EDA flow stages and execution status</h2>
+<p>Overall status: <span class="badge completed">completed</span>
+  · started 2026-12-01T08:35:31+00:00 · total runtime 96.6 s</p>
+
+<table>
+  <tr><th>#</th><th>Stage</th><th>Tool</th><th>What happens</th><th>Status</th><th>Runtime</th></tr>
+  
+  <tr><td>1</td><td>Synthesis</td><td>Yosys</td><td>RTL elaboration, logic synthesis and technology mapping to a gate-level netlist</td>
+      <td><span class="badge completed">completed</span></td><td class="num">12.8 s</td></tr>
+  
+  <tr><td>2</td><td>Floorplanning</td><td>OpenROAD</td><td>Core and die size from the target utilization, IO pins, tap cells, power grid</td>
+      <td><span class="badge completed">completed</span></td><td class="num">12.6 s</td></tr>
+  
+  <tr><td>3</td><td>Placement</td><td>OpenROAD</td><td>Global and detailed placement of the standard cells, timing-driven resizing</td>
+      <td><span class="badge completed">completed</span></td><td class="num">19.7 s</td></tr>
+  
+  <tr><td>4</td><td>CTS</td><td>OpenROAD</td><td>Clock tree synthesis and post-CTS timing repair</td>
+      <td><span class="badge completed">completed</span></td><td class="num">7.3 s</td></tr>
+  
+  <tr><td>5</td><td>Routing</td><td>OpenROAD</td><td>Global and detailed routing (TritonRoute), router DRC check</td>
+      <td><span class="badge completed">completed</span></td><td class="num">26.3 s</td></tr>
+  
+  <tr><td>6</td><td>Timing analysis &amp; GDSII</td><td>OpenROAD / OpenSTA</td><td>Parasitic extraction, final static timing analysis and power report, GDSII</td>
+      <td><span class="badge completed">completed</span></td><td class="num">15.4 s</td></tr>
+  
+</table>
+
+<h2>3. Extracted PPA metrics</h2>
+<p class="muted">Metrics stage: <b>final</b>. Units: area µm², time ns, power mW.</p>
+<table>
+  <tr><th>Metric</th><th>Value</th><th>Meaning</th><th>Source</th></tr>
+  
+  <tr><td>Cell area</td><td class="num">2,450 µm²</td>
+      <td>Total standard-cell area (OpenROAD report_design_area; filler cells excluded)</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>Cell count</td><td class="num">1,106</td>
+      <td>Standard-cell instances (filler cells excluded)</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>Sequential cells</td><td class="num">270</td>
+      <td>Flip-flops and latches</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>Critical path delay</td><td class="num">0.9152 ns</td>
+      <td>Data arrival time at the endpoint of the worst setup path</td><td><code>6_finish.rpt</code></td></tr>
+  
+  <tr><td>WNS</td><td class="num">7.085 ns</td>
+      <td>Worst setup slack over all paths; negative means a timing violation</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>TNS</td><td class="num">0 ns</td>
+      <td>Sum of negative setup slack over violating endpoints (0 if none)</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>Setup violations</td><td class="num">0</td>
+      <td>Endpoints with negative setup slack</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>Hold violations</td><td class="num">0</td>
+      <td>Endpoints with negative hold slack</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>Clock period</td><td class="num">10 ns</td>
+      <td>Target clock constraint</td><td><code>configuration</code></td></tr>
+  
+  <tr><td>Routing violations</td><td class="num">0</td>
+      <td>DRC violations left after detailed routing (TritonRoute)</td><td><code>5_2_route.json</code></td></tr>
+  
+  <tr><td>Power (estimate)</td><td class="num">0.498 mW</td>
+      <td>OpenSTA report_power, typical corner, default switching activity. An estimate, not measured power</td><td><code>6_report.json</code></td></tr>
+  
+  <tr><td>Cell area after synthesis</td><td class="num">2,392 µm²</td>
+      <td>Yosys netlist area</td><td><code>1_synth.json</code></td></tr>
+  
+  <tr><td>Cell count after synthesis</td><td class="num">959</td>
+      <td>Yosys netlist instances</td><td><code>1_synth.json</code></td></tr>
+  
+</table>
+<div class="box">Power is an OpenSTA estimate at the typical corner with default switching activity; it is not measured silicon power.</div>
+
+<h2>4. Timing analysis</h2>
+
+
+<p>Worst setup paths (parasitics: spef). Slack = required time − arrival time;
+negative slack is a violation.</p>
+<table>
+  <tr><th>#</th><th>Startpoint</th><th>Endpoint</th><th>Arrival (ns)</th><th>Slack (ns)</th><th>Logic stages</th></tr>
+  
+  <tr><td>1</td><td><code>u_fifo.rd_ptr[1]$_DFF_PN0_/Q</code></td><td><code>dout[3]</code></td>
+      <td class="num">0.9152</td><td class="num">7.085</td>
+      <td class="num">9</td></tr>
+  
+  <tr><td>2</td><td><code>u_fifo.rd_ptr[1]$_DFF_PN0_/Q</code></td><td><code>dout[7]</code></td>
+      <td class="num">0.9085</td><td class="num">7.091</td>
+      <td class="num">9</td></tr>
+  
+  <tr><td>3</td><td><code>u_fifo.rd_ptr[1]$_DFF_PN0_/Q</code></td><td><code>dout[5]</code></td>
+      <td class="num">0.908</td><td class="num">7.092</td>
+      <td class="num">9</td></tr>
+  
+  <tr><td>4</td><td><code>u_fifo.rd_ptr[1]$_DFF_PN0_/Q</code></td><td><code>dout[2]</code></td>
+      <td class="num">0.9046</td><td class="num">7.095</td>
+      <td class="num">9</td></tr>
+  
+  <tr><td>5</td><td><code>u_fifo.rd_ptr[1]$_DFF_PN0_/Q</code></td><td><code>dout[6]</code></td>
+      <td class="num">0.8988</td><td class="num">7.101</td>
+      <td class="num">9</td></tr>
+  
+  <tr><td>6</td><td><code>rst_n</code></td><td><code>u_fifo.empty$_DFF_PN1_/SN</code></td>
+      <td class="num">2.088</td><td class="num">8.082</td>
+      <td class="num">2</td></tr>
+  
+  <tr><td>7</td><td><code>rst_n</code></td><td><code>u_fifo.wr_ptr[3]$_DFF_PN0_/RN</code></td>
+      <td class="num">2.088</td><td class="num">8.085</td>
+      <td class="num">2</td></tr>
+  
+  <tr><td>8</td><td><code>rst_n</code></td><td><code>u_fifo.rd_ptr[4]$_DFF_PN0_/RN</code></td>
+      <td class="num">2.088</td><td class="num">8.085</td>
+      <td class="num">2</td></tr>
+  
+  <tr><td>9</td><td><code>rst_n</code></td><td><code>u_fifo.wr_ptr[4]$_DFF_PN0_/RN</code></td>
+      <td class="num">2.088</td><td class="num">8.085</td>
+      <td class="num">2</td></tr>
+  
+  <tr><td>10</td><td><code>rst_n</code></td><td><code>u_fifo.wr_ptr[2]$_DFF_PN0_/RN</code></td>
+      <td class="num">2.088</td><td class="num">8.085</td>
+      <td class="num">2</td></tr>
+  
+</table>
+<h3>Critical path detail</h3>
+<table>
+  <tr><th>Pin</th><th>Cell</th><th>Arrival (ns)</th></tr>
+  <tr><td><code>u_fifo.rd_ptr[1]$_DFF_PN0_/Q</code></td><td>DFFR_X1</td><td class="num">0.3624</td></tr><tr><td><code>place45/A</code></td><td>BUF_X2</td><td class="num">0.3665</td></tr><tr><td><code>place45/Z</code></td><td>BUF_X2</td><td class="num">0.493</td></tr><tr><td><code>place44/A</code></td><td>BUF_X1</td><td class="num">0.51</td></tr><tr><td><code>place44/Z</code></td><td>BUF_X1</td><td class="num">0.654</td></tr><tr><td><code>_1116_/S</code></td><td>MUX2_X1</td><td class="num">0.6585</td></tr><tr><td><code>_1116_/Z</code></td><td>MUX2_X1</td><td class="num">0.7208</td></tr><tr><td><code>_1118_/A</code></td><td>MUX2_X1</td><td class="num">0.7208</td></tr><tr><td><code>_1118_/Z</code></td><td>MUX2_X1</td><td class="num">0.7778</td></tr><tr><td><code>_1119_/B</code></td><td>MUX2_X1</td><td class="num">0.7779</td></tr><tr><td><code>_1119_/Z</code></td><td>MUX2_X1</td><td class="num">0.8367</td></tr><tr><td><code>_1127_/A2</code></td><td>OAI22_X1</td><td class="num">0.8368</td></tr><tr><td><code>_1127_/ZN</code></td><td>OAI22_X1</td><td class="num">0.8809</td></tr><tr><td><code>_1143_/A1</code></td><td>NOR2_X1</td><td class="num">0.8812</td></tr><tr><td><code>_1143_/ZN</code></td><td>NOR2_X1</td><td class="num">0.8906</td></tr><tr><td><code>output21/A</code></td><td>BUF_X1</td><td class="num">0.8906</td></tr><tr><td><code>output21/Z</code></td><td>BUF_X1</td><td class="num">0.9152</td></tr><tr><td><code>dout[3]</code></td><td>BUF_X1</td><td class="num">0.9152</td></tr>
+</table>
+
+
+<h3>Worst hold paths</h3>
+<table><tr><th>Startpoint</th><th>Endpoint</th><th>Slack (ns)</th></tr>
+<tr><td><code>u_fifo.mem[2][0]$_DFFE_PP_/Q</code></td><td><code>u_fifo.mem[2][0]$_DFFE_PP_/D</code></td><td class="num">0.1172</td></tr><tr><td><code>u_fifo.mem[31][3]$_DFFE_PP_/Q</code></td><td><code>u_fifo.mem[31][3]$_DFFE_PP_/D</code></td><td class="num">0.1172</td></tr><tr><td><code>u_fifo.mem[14][7]$_DFFE_PP_/Q</code></td><td><code>u_fifo.mem[14][7]$_DFFE_PP_/D</code></td><td class="num">0.1172</td></tr><tr><td><code>rst_n</code></td><td><code>u_fifo.rd_ptr[5]$_DFF_PN0_/RN</code></td><td class="num">1.692</td></tr><tr><td><code>rst_n</code></td><td><code>u_fifo.wr_ptr[5]$_DFF_PN0_/RN</code></td><td class="num">1.692</td></tr><tr><td><code>rst_n</code></td><td><code>u_fifo.wr_ptr[1]$_DFF_PN0_/RN</code></td><td class="num">1.693</td></tr>
+</table>
+
+
+
+
+<h2>5. Baseline versus new comparison</h2>
+<p>Baseline <code>fifo-baseline</code> (baseline)
+ (completed) → new <code>fifo-modified-depth32</code> (completed).</p>
+<table>
+  <tr><th>Metric</th><th>Baseline</th><th>New version</th><th>Change</th><th>Result</th><th>Threshold</th></tr>
+  
+  <tr class="regression">
+    <td>Cell area</td><td class="num">1,321 µm²</td><td class="num">2,450 µm²</td>
+    <td class="num">+85.5%</td>
+    <td><span class="badge degraded">degraded</span> <b>REGRESSION</b></td>
+    <td>+10%</td></tr>
+  
+  <tr class="regression">
+    <td>Cell count</td><td class="num">613</td><td class="num">1,106</td>
+    <td class="num">+80.4%</td>
+    <td><span class="badge degraded">degraded</span> <b>REGRESSION</b></td>
+    <td>+10%</td></tr>
+  
+  <tr class="">
+    <td>Sequential cells</td><td class="num">141</td><td class="num">270</td>
+    <td class="num">+91.5%</td>
+    <td><span class="badge changed">changed</span></td>
+    <td>–</td></tr>
+  
+  <tr class="regression">
+    <td>Critical path delay</td><td class="num">0.7255 ns</td><td class="num">0.9152 ns</td>
+    <td class="num">+26.1%</td>
+    <td><span class="badge degraded">degraded</span> <b>REGRESSION</b></td>
+    <td>+5%</td></tr>
+  
+  <tr class="regression">
+    <td>WNS</td><td class="num">7.274 ns</td><td class="num">7.085 ns</td>
+    <td class="num">-0.1897 ns</td>
+    <td><span class="badge degraded">degraded</span> <b>REGRESSION</b></td>
+    <td>−0.05 ns</td></tr>
+  
+  <tr class="">
+    <td>TNS</td><td class="num">0 ns</td><td class="num">0 ns</td>
+    <td class="num">+0 ns</td>
+    <td><span class="badge unchanged">unchanged</span></td>
+    <td>−0.1 ns</td></tr>
+  
+  <tr class="">
+    <td>Setup violations</td><td class="num">0</td><td class="num">0</td>
+    <td class="num">+0 </td>
+    <td><span class="badge unchanged">unchanged</span></td>
+    <td>+0</td></tr>
+  
+  <tr class="">
+    <td>Hold violations</td><td class="num">0</td><td class="num">0</td>
+    <td class="num">+0 </td>
+    <td><span class="badge unchanged">unchanged</span></td>
+    <td>+0</td></tr>
+  
+  <tr class="">
+    <td>Routing violations</td><td class="num">0</td><td class="num">0</td>
+    <td class="num">+0 </td>
+    <td><span class="badge unchanged">unchanged</span></td>
+    <td>+0</td></tr>
+  
+  <tr class="regression">
+    <td>Power (estimate)</td><td class="num">0.2781 mW</td><td class="num">0.498 mW</td>
+    <td class="num">+79.1%</td>
+    <td><span class="badge degraded">degraded</span> <b>REGRESSION</b></td>
+    <td>+15%</td></tr>
+  
+  <tr class="">
+    <td>Cell area after synthesis</td><td class="num">1,282 µm²</td><td class="num">2,392 µm²</td>
+    <td class="num">+86.5%</td>
+    <td><span class="badge degraded">degraded</span></td>
+    <td>–</td></tr>
+  
+  <tr class="">
+    <td>Cell count after synthesis</td><td class="num">516</td><td class="num">959</td>
+    <td class="num">+85.9%</td>
+    <td><span class="badge degraded">degraded</span></td>
+    <td>–</td></tr>
+  
+  <tr class="">
+    <td>Clock period</td><td class="num">10 ns</td><td class="num">10 ns</td>
+    <td class="num">+0.0%</td>
+    <td><span class="badge unchanged">unchanged</span></td>
+    <td>–</td></tr>
+  
+</table>
+
+<h3>Baseline (grey) vs new (blue)</h3>
+<table>
+
+  <tr><td style="width:180px">Cell area</td><td>
+    <div class="bar b" style="width: 53.919815826210474%"></div><div class="muted">1,321 µm²</div>
+    <div class="bar n" style="width: 100.0%"></div><div class="muted">2,450 µm²</div></td></tr>
+
+  <tr><td style="width:180px">Cell count</td><td>
+    <div class="bar b" style="width: 55.4249547920434%"></div><div class="muted">613</div>
+    <div class="bar n" style="width: 100.0%"></div><div class="muted">1,106</div></td></tr>
+
+  <tr><td style="width:180px">Critical path delay</td><td>
+    <div class="bar b" style="width: 79.2722902097902%"></div><div class="muted">0.7255 ns</div>
+    <div class="bar n" style="width: 100.0%"></div><div class="muted">0.9152 ns</div></td></tr>
+
+  <tr><td style="width:180px">Power (estimate)</td><td>
+    <div class="bar b" style="width: 55.844773889628506%"></div><div class="muted">0.2781 mW</div>
+    <div class="bar n" style="width: 100.0%"></div><div class="muted">0.498 mW</div></td></tr>
+
+</table>
+
+<h3>Automated findings</h3>
+<ul><li>Cell area increased by 85.5% (worse): 1,321 µm² → 2,450 µm². Exceeds the +10% threshold.</li><li>Cell count increased by 80.4% (worse): 613 → 1,106. Exceeds the +10% threshold.</li><li>Sequential cells increased by 91.5%: 141 → 270.</li><li>Critical path delay degraded by 26.1% (0.7255 ns → 0.9152 ns). Exceeds the +5% threshold.</li><li>WNS worsened from 7.274 ns to 7.085 ns. Exceeds the −0.05 ns threshold.</li><li>Power (estimate) increased by 79.1% (worse): 0.2781 mW → 0.498 mW. Exceeds the +15% threshold.</li><li>The new version is worse on both area and timing.</li><li>Implementation status: baseline completed, new run completed.</li></ul>
+
+<h2>6. Regression warnings</h2>
+
+<div class="box"><b>Flagged for review:</b> Cell area: 1,321 µm² → 2,450 µm² (+85.5%), threshold +10%</div><div class="box"><b>Flagged for review:</b> Cell count: 613 → 1,106 (+80.4%), threshold +10%</div><div class="box"><b>Flagged for review:</b> Critical path delay: 0.7255 ns → 0.9152 ns (+26.1%), threshold +5%</div><div class="box"><b>Flagged for review:</b> WNS: 7.274 ns → 7.085 ns (-0.1897 ns), threshold −0.05 ns</div><div class="box"><b>Flagged for review:</b> Power (estimate): 0.2781 mW → 0.498 mW (+79.1%), threshold +15%</div>
+
+
+
+
+<p class="muted" style="margin-top:40px">Every number in this report was extracted from the reports written by Yosys,
+OpenROAD and OpenSTA (OpenROAD-flow-scripts) for this run. Run directory: <code>/Volumes/workplace/OpenPPA/runs/fifo-modified-depth32</code></p>
+</body>
+</html>

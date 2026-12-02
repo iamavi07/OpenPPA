@@ -1,0 +1,54 @@
+
+23. Printing statistics.
+
+=== fifo_system_top ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+      662        -      662        - wires
+      680        -      680        - wire bits
+      147        -      147        - public wires
+      165        -      165        - public wire bits
+        9        -        9        - ports
+       27        -       27        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+      516 1.28E+03      516 1.28E+03 cells
+        2    2.128        2    2.128   AND2_X1
+        1    1.596        1    1.596   AND3_X2
+        1    2.926        1    2.926   AND3_X4
+        4    4.256        4    4.256   AOI21_X1
+       16    21.28       16    21.28   AOI22_X1
+       26   20.748       26   20.748   BUF_X1
+        5     5.32        5     5.32   BUF_X2
+        4    7.448        4    7.448   BUF_X4
+        1    3.458        1    3.458   BUF_X8
+        9    7.182        9    7.182   CLKBUF_X1
+       13    69.16       13    69.16   DFFR_X1
+      128  578.816      128  578.816   DFF_X1
+        1    4.256        1    4.256   FA_X1
+       10     26.6       10     26.6   HA_X1
+       11    5.852       11    5.852   INV_X1
+      233  433.846      233  433.846   MUX2_X1
+       13   10.374       13   10.374   NAND2_X1
+        7   16.758        7   16.758   NAND2_X4
+        2     2.66        2     2.66   NAND4_X1
+        5    11.97        5    11.97   NAND4_X2
+        4   19.152        4   19.152   NAND4_X4
+        6    4.788        6    4.788   NOR2_X1
+        2    2.128        2    2.128   NOR3_X1
+        1    2.394        1    2.394   NOR4_X2
+        1    1.064        1    1.064   OAI21_X1
+        1    1.862        1    1.862   OAI21_X2
+        1    1.596        1    1.596   OAI221_X1
+        1     1.33        1     1.33   OR3_X1
+        1    1.862        1    1.862   OR4_X2
+        6    9.576        6    9.576   XNOR2_X1
+
+   Chip area for module '\fifo_system_top': 1282.386000
+     of which used for sequential elements: 647.976000 (50.53%)
+

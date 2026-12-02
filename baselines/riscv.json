@@ -1,0 +1,2022 @@
+{
+  "run_id": "riscv-baseline",
+  "run_dir": "/Volumes/workplace/OpenPPA/runs/riscv-baseline",
+  "design_name": "riscv",
+  "label": "baseline",
+  "top_module": "top_riscv",
+  "platform": "nangate45",
+  "clock_period_ns": 10.0,
+  "config_file": "/Volumes/workplace/OpenPPA/configs/riscv_baseline.yaml",
+  "config": {
+    "design_name": "riscv",
+    "top_module": "top_riscv",
+    "verilog_files": [
+      "/Volumes/workplace/OpenPPA/designs/riscv/rtl/top_riscv.v",
+      "/Volumes/workplace/OpenPPA/designs/riscv/rtl/instruction_fetch_unit.v",
+      "/Volumes/workplace/OpenPPA/designs/riscv/rtl/INSTRUCTION_MEMORY.v",
+      "/Volumes/workplace/OpenPPA/designs/riscv/rtl/control_unit.v",
+      "/Volumes/workplace/OpenPPA/designs/riscv/rtl/imm_gen.v",
+      "/Volumes/workplace/OpenPPA/designs/riscv/rtl/data_path.v",
+      "/Volumes/workplace/OpenPPA/designs/riscv/rtl/register_file.v",
+      "/Volumes/workplace/OpenPPA/designs/riscv/rtl/alu.v",
+      "/Volumes/workplace/OpenPPA/designs/riscv/rtl/data_memory.v"
+    ],
+    "clock_period": 10.0,
+    "platform": "nangate45",
+    "clock_port": "clk",
+    "clock_name": "core_clock",
+    "io_delay_fraction": 0.2,
+    "run_synthesis": true,
+    "run_physical_design": true,
+    "implementation": {
+      "core_utilization": 40.0,
+      "place_density": 0.6
+    },
+    "include_dirs": [],
+    "verilog_defines": [],
+    "top_parameters": {},
+    "sdc_file": null,
+    "orfs_vars": {},
+    "timeout_minutes": 120.0,
+    "label": "baseline",
+    "description": "Single-cycle RV32I core (32x32 register file and data memory in flip-flops)",
+    "source_file": "/Volumes/workplace/OpenPPA/configs/riscv_baseline.yaml"
+  },
+  "status": "completed",
+  "backend": "docker",
+  "tool_versions": {
+    "orfs_image": "openroad/orfs:latest",
+    "orfs_image_id": "sha256:b7be8a1b7be7",
+    "yosys": "0.68+post"
+  },
+  "started_at": "2026-12-01T09:06:28+00:00",
+  "finished_at": "2026-12-01T09:11:30+00:00",
+  "runtime_s": 301.8,
+  "stages": [
+    {
+      "key": "synthesis",
+      "label": "Synthesis",
+      "tool": "Yosys",
+      "description": "RTL elaboration, logic synthesis and technology mapping to a gate-level netlist",
+      "status": "completed",
+      "started_at": "2026-12-01T09:06:29+00:00",
+      "runtime_s": 55.4,
+      "log": "console/1_synthesis.log",
+      "error": null
+    },
+    {
+      "key": "floorplan",
+      "label": "Floorplanning",
+      "tool": "OpenROAD",
+      "description": "Core and die size from the target utilization, IO pins, tap cells, power grid",
+      "status": "completed",
+      "started_at": "2026-12-01T09:07:24+00:00",
+      "runtime_s": 13.9,
+      "log": "console/2_floorplan.log",
+      "error": null
+    },
+    {
+      "key": "placement",
+      "label": "Placement",
+      "tool": "OpenROAD",
+      "description": "Global and detailed placement of the standard cells, timing-driven resizing",
+      "status": "completed",
+      "started_at": "2026-12-01T09:07:38+00:00",
+      "runtime_s": 40.5,
+      "log": "console/3_placement.log",
+      "error": null
+    },
+    {
+      "key": "cts",
+      "label": "CTS",
+      "tool": "OpenROAD",
+      "description": "Clock tree synthesis and post-CTS timing repair",
+      "status": "completed",
+      "started_at": "2026-12-01T09:08:19+00:00",
+      "runtime_s": 13.9,
+      "log": "console/4_cts.log",
+      "error": null
+    },
+    {
+      "key": "routing",
+      "label": "Routing",
+      "tool": "OpenROAD",
+      "description": "Global and detailed routing (TritonRoute), router DRC check",
+      "status": "completed",
+      "started_at": "2026-12-01T09:08:32+00:00",
+      "runtime_s": 141.7,
+      "log": "console/5_routing.log",
+      "error": null
+    },
+    {
+      "key": "finish",
+      "label": "Timing analysis & GDSII",
+      "tool": "OpenROAD / OpenSTA",
+      "description": "Parasitic extraction, final static timing analysis and power report, GDSII",
+      "status": "completed",
+      "started_at": "2026-12-01T09:10:54+00:00",
+      "runtime_s": 32.2,
+      "log": "console/6_finish.log",
+      "error": null
+    }
+  ],
+  "metrics": {
+    "clock_period_ns": 10.0,
+    "synth_cell_area_um2": 24861.2,
+    "synth_cell_count": 14573,
+    "cell_area_um2": 24895.5,
+    "cell_count": 14776,
+    "sequential_cells": 2080,
+    "wns_ns": 6.13089,
+    "tns_ns": 0.0,
+    "setup_violations": 0,
+    "hold_violations": 0,
+    "critical_path_ns": 4.0676,
+    "routing_violations": 0,
+    "power_mw": 3.5158300000000002
+  },
+  "metric_stage": "final",
+  "metric_sources": {
+    "clock_period_ns": "configuration",
+    "synth_cell_area_um2": "1_synth.json",
+    "synth_cell_count": "1_synth.json",
+    "cell_area_um2": "6_report.json",
+    "cell_count": "6_report.json",
+    "sequential_cells": "6_report.json",
+    "wns_ns": "6_report.json",
+    "tns_ns": "6_report.json",
+    "setup_violations": "6_report.json",
+    "hold_violations": "6_report.json",
+    "critical_path_ns": "6_finish.rpt",
+    "routing_violations": "5_2_route.json",
+    "power_mw": "6_report.json"
+  },
+  "timing_paths": {
+    "setup": [
+      {
+        "startpoint": "reset",
+        "endpoint": "dpu.rfu.reg_mem[31][27]$_SDFFCE_PN0P_/D",
+        "slack_ns": 6.130888,
+        "arrival_ns": 4.067554,
+        "points": [
+          {
+            "pin": "reset",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.0
+          },
+          {
+            "pin": "input1/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.000018
+          },
+          {
+            "pin": "input1/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.043616
+          },
+          {
+            "pin": "_15385_/A",
+            "cell": "AOI211_X2",
+            "arrival_ns": 2.045986
+          },
+          {
+            "pin": "_15385_/ZN",
+            "cell": "AOI211_X2",
+            "arrival_ns": 2.130617
+          },
+          {
+            "pin": "_15424_/A2",
+            "cell": "AND2_X1",
+            "arrival_ns": 2.130726
+          },
+          {
+            "pin": "_15424_/ZN",
+            "cell": "AND2_X1",
+            "arrival_ns": 2.197984
+          },
+          {
+            "pin": "_16101_/A3",
+            "cell": "OAI33_X1",
+            "arrival_ns": 2.198503
+          },
+          {
+            "pin": "_16101_/ZN",
+            "cell": "OAI33_X1",
+            "arrival_ns": 2.244556
+          },
+          {
+            "pin": "_16103_/A2",
+            "cell": "NOR2_X4",
+            "arrival_ns": 2.244802
+          },
+          {
+            "pin": "_16103_/ZN",
+            "cell": "NOR2_X4",
+            "arrival_ns": 2.388833
+          },
+          {
+            "pin": "_16104_/A",
+            "cell": "INV_X4",
+            "arrival_ns": 2.392033
+          },
+          {
+            "pin": "_16104_/ZN",
+            "cell": "INV_X4",
+            "arrival_ns": 2.456499
+          },
+          {
+            "pin": "_27105_/B",
+            "cell": "HA_X1",
+            "arrival_ns": 2.458097
+          },
+          {
+            "pin": "_27105_/CO",
+            "cell": "HA_X1",
+            "arrival_ns": 2.513354
+          },
+          {
+            "pin": "_26933_/A",
+            "cell": "FA_X1",
+            "arrival_ns": 2.513464
+          },
+          {
+            "pin": "_26933_/CO",
+            "cell": "FA_X1",
+            "arrival_ns": 2.593179
+          },
+          {
+            "pin": "_18992_/A2",
+            "cell": "OR2_X1",
+            "arrival_ns": 2.593342
+          },
+          {
+            "pin": "_18992_/ZN",
+            "cell": "OR2_X1",
+            "arrival_ns": 2.645714
+          },
+          {
+            "pin": "_18993_/B2",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.645739
+          },
+          {
+            "pin": "_18993_/ZN",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.69951
+          },
+          {
+            "pin": "_19434_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.699847
+          },
+          {
+            "pin": "_19434_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.725626
+          },
+          {
+            "pin": "_19435_/B2",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.725708
+          },
+          {
+            "pin": "_19435_/ZN",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.771119
+          },
+          {
+            "pin": "_19436_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.771281
+          },
+          {
+            "pin": "_19436_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.800212
+          },
+          {
+            "pin": "_19437_/B2",
+            "cell": "AOI22_X1",
+            "arrival_ns": 2.800425
+          },
+          {
+            "pin": "_19437_/ZN",
+            "cell": "AOI22_X1",
+            "arrival_ns": 2.883806
+          },
+          {
+            "pin": "_19438_/B2",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.884343
+          },
+          {
+            "pin": "_19438_/ZN",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.92178
+          },
+          {
+            "pin": "_19441_/C1",
+            "cell": "OAI211_X2",
+            "arrival_ns": 2.922221
+          },
+          {
+            "pin": "_19441_/ZN",
+            "cell": "OAI211_X2",
+            "arrival_ns": 2.95821
+          },
+          {
+            "pin": "_19453_/A2",
+            "cell": "NAND4_X1",
+            "arrival_ns": 2.95845
+          },
+          {
+            "pin": "_19453_/ZN",
+            "cell": "NAND4_X1",
+            "arrival_ns": 2.990297
+          },
+          {
+            "pin": "_19465_/A1",
+            "cell": "NAND3_X1",
+            "arrival_ns": 2.990351
+          },
+          {
+            "pin": "_19465_/ZN",
+            "cell": "NAND3_X1",
+            "arrival_ns": 3.01599
+          },
+          {
+            "pin": "_19471_/A",
+            "cell": "OAI221_X1",
+            "arrival_ns": 3.016054
+          },
+          {
+            "pin": "_19471_/ZN",
+            "cell": "OAI221_X1",
+            "arrival_ns": 3.056258
+          },
+          {
+            "pin": "_19473_/B1",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.056352
+          },
+          {
+            "pin": "_19473_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.08641
+          },
+          {
+            "pin": "_19474_/A2",
+            "cell": "AND2_X1",
+            "arrival_ns": 3.086442
+          },
+          {
+            "pin": "_19474_/ZN",
+            "cell": "AND2_X1",
+            "arrival_ns": 3.118529
+          },
+          {
+            "pin": "_19478_/A1",
+            "cell": "OR2_X1",
+            "arrival_ns": 3.11856
+          },
+          {
+            "pin": "_19478_/ZN",
+            "cell": "OR2_X1",
+            "arrival_ns": 3.15071
+          },
+          {
+            "pin": "_19479_/A4",
+            "cell": "NAND4_X2",
+            "arrival_ns": 3.150997
+          },
+          {
+            "pin": "_19479_/ZN",
+            "cell": "NAND4_X2",
+            "arrival_ns": 3.269086
+          },
+          {
+            "pin": "_22188_/A1",
+            "cell": "NOR2_X2",
+            "arrival_ns": 3.276829
+          },
+          {
+            "pin": "_22188_/ZN",
+            "cell": "NOR2_X2",
+            "arrival_ns": 3.424758
+          },
+          {
+            "pin": "place915/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.428421
+          },
+          {
+            "pin": "place915/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.555993
+          },
+          {
+            "pin": "place914/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.560666
+          },
+          {
+            "pin": "place914/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.633616
+          },
+          {
+            "pin": "_22637_/B1",
+            "cell": "AOI221_X1",
+            "arrival_ns": 3.639792
+          },
+          {
+            "pin": "_22637_/ZN",
+            "cell": "AOI221_X1",
+            "arrival_ns": 3.678056
+          },
+          {
+            "pin": "_22642_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.678128
+          },
+          {
+            "pin": "_22642_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.715498
+          },
+          {
+            "pin": "_22643_/A4",
+            "cell": "NAND4_X1",
+            "arrival_ns": 3.715523
+          },
+          {
+            "pin": "_22643_/ZN",
+            "cell": "NAND4_X1",
+            "arrival_ns": 3.856608
+          },
+          {
+            "pin": "_22645_/B1",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.864101
+          },
+          {
+            "pin": "_22645_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.9491
+          },
+          {
+            "pin": "_22699_/A1",
+            "cell": "NOR2_X1",
+            "arrival_ns": 3.949414
+          },
+          {
+            "pin": "_22699_/ZN",
+            "cell": "NOR2_X1",
+            "arrival_ns": 3.988719
+          },
+          {
+            "pin": "max_cap1260/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.988997
+          },
+          {
+            "pin": "max_cap1260/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 4.03598
+          },
+          {
+            "pin": "_26676_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 4.036861
+          },
+          {
+            "pin": "_26676_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 4.067516
+          },
+          {
+            "pin": "dpu.rfu.reg_mem[31][27]$_SDFFCE_PN0P_/D",
+            "cell": "DFF_X1",
+            "arrival_ns": 4.067554
+          }
+        ]
+      },
+      {
+        "startpoint": "reset",
+        "endpoint": "dpu.rfu.reg_mem[30][27]$_SDFFCE_PN0P_/D",
+        "slack_ns": 6.131797,
+        "arrival_ns": 4.067584,
+        "points": [
+          {
+            "pin": "reset",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.0
+          },
+          {
+            "pin": "input1/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.000018
+          },
+          {
+            "pin": "input1/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.043616
+          },
+          {
+            "pin": "_15385_/A",
+            "cell": "AOI211_X2",
+            "arrival_ns": 2.045986
+          },
+          {
+            "pin": "_15385_/ZN",
+            "cell": "AOI211_X2",
+            "arrival_ns": 2.130617
+          },
+          {
+            "pin": "_15424_/A2",
+            "cell": "AND2_X1",
+            "arrival_ns": 2.130726
+          },
+          {
+            "pin": "_15424_/ZN",
+            "cell": "AND2_X1",
+            "arrival_ns": 2.197984
+          },
+          {
+            "pin": "_16101_/A3",
+            "cell": "OAI33_X1",
+            "arrival_ns": 2.198503
+          },
+          {
+            "pin": "_16101_/ZN",
+            "cell": "OAI33_X1",
+            "arrival_ns": 2.244556
+          },
+          {
+            "pin": "_16103_/A2",
+            "cell": "NOR2_X4",
+            "arrival_ns": 2.244802
+          },
+          {
+            "pin": "_16103_/ZN",
+            "cell": "NOR2_X4",
+            "arrival_ns": 2.388833
+          },
+          {
+            "pin": "_16104_/A",
+            "cell": "INV_X4",
+            "arrival_ns": 2.392033
+          },
+          {
+            "pin": "_16104_/ZN",
+            "cell": "INV_X4",
+            "arrival_ns": 2.456499
+          },
+          {
+            "pin": "_27105_/B",
+            "cell": "HA_X1",
+            "arrival_ns": 2.458097
+          },
+          {
+            "pin": "_27105_/CO",
+            "cell": "HA_X1",
+            "arrival_ns": 2.513354
+          },
+          {
+            "pin": "_26933_/A",
+            "cell": "FA_X1",
+            "arrival_ns": 2.513464
+          },
+          {
+            "pin": "_26933_/CO",
+            "cell": "FA_X1",
+            "arrival_ns": 2.593179
+          },
+          {
+            "pin": "_18992_/A2",
+            "cell": "OR2_X1",
+            "arrival_ns": 2.593342
+          },
+          {
+            "pin": "_18992_/ZN",
+            "cell": "OR2_X1",
+            "arrival_ns": 2.645714
+          },
+          {
+            "pin": "_18993_/B2",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.645739
+          },
+          {
+            "pin": "_18993_/ZN",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.69951
+          },
+          {
+            "pin": "_19434_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.699847
+          },
+          {
+            "pin": "_19434_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.725626
+          },
+          {
+            "pin": "_19435_/B2",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.725708
+          },
+          {
+            "pin": "_19435_/ZN",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.771119
+          },
+          {
+            "pin": "_19436_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.771281
+          },
+          {
+            "pin": "_19436_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.800212
+          },
+          {
+            "pin": "_19437_/B2",
+            "cell": "AOI22_X1",
+            "arrival_ns": 2.800425
+          },
+          {
+            "pin": "_19437_/ZN",
+            "cell": "AOI22_X1",
+            "arrival_ns": 2.883806
+          },
+          {
+            "pin": "_19438_/B2",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.884343
+          },
+          {
+            "pin": "_19438_/ZN",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.92178
+          },
+          {
+            "pin": "_19441_/C1",
+            "cell": "OAI211_X2",
+            "arrival_ns": 2.922221
+          },
+          {
+            "pin": "_19441_/ZN",
+            "cell": "OAI211_X2",
+            "arrival_ns": 2.95821
+          },
+          {
+            "pin": "_19453_/A2",
+            "cell": "NAND4_X1",
+            "arrival_ns": 2.95845
+          },
+          {
+            "pin": "_19453_/ZN",
+            "cell": "NAND4_X1",
+            "arrival_ns": 2.990297
+          },
+          {
+            "pin": "_19465_/A1",
+            "cell": "NAND3_X1",
+            "arrival_ns": 2.990351
+          },
+          {
+            "pin": "_19465_/ZN",
+            "cell": "NAND3_X1",
+            "arrival_ns": 3.01599
+          },
+          {
+            "pin": "_19471_/A",
+            "cell": "OAI221_X1",
+            "arrival_ns": 3.016054
+          },
+          {
+            "pin": "_19471_/ZN",
+            "cell": "OAI221_X1",
+            "arrival_ns": 3.056258
+          },
+          {
+            "pin": "_19473_/B1",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.056352
+          },
+          {
+            "pin": "_19473_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.08641
+          },
+          {
+            "pin": "_19474_/A2",
+            "cell": "AND2_X1",
+            "arrival_ns": 3.086442
+          },
+          {
+            "pin": "_19474_/ZN",
+            "cell": "AND2_X1",
+            "arrival_ns": 3.118529
+          },
+          {
+            "pin": "_19478_/A1",
+            "cell": "OR2_X1",
+            "arrival_ns": 3.11856
+          },
+          {
+            "pin": "_19478_/ZN",
+            "cell": "OR2_X1",
+            "arrival_ns": 3.15071
+          },
+          {
+            "pin": "_19479_/A4",
+            "cell": "NAND4_X2",
+            "arrival_ns": 3.150997
+          },
+          {
+            "pin": "_19479_/ZN",
+            "cell": "NAND4_X2",
+            "arrival_ns": 3.269086
+          },
+          {
+            "pin": "_22188_/A1",
+            "cell": "NOR2_X2",
+            "arrival_ns": 3.276829
+          },
+          {
+            "pin": "_22188_/ZN",
+            "cell": "NOR2_X2",
+            "arrival_ns": 3.424758
+          },
+          {
+            "pin": "place915/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.428421
+          },
+          {
+            "pin": "place915/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.555993
+          },
+          {
+            "pin": "place914/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.560666
+          },
+          {
+            "pin": "place914/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.633616
+          },
+          {
+            "pin": "_22637_/B1",
+            "cell": "AOI221_X1",
+            "arrival_ns": 3.639792
+          },
+          {
+            "pin": "_22637_/ZN",
+            "cell": "AOI221_X1",
+            "arrival_ns": 3.678056
+          },
+          {
+            "pin": "_22642_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.678128
+          },
+          {
+            "pin": "_22642_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.715498
+          },
+          {
+            "pin": "_22643_/A4",
+            "cell": "NAND4_X1",
+            "arrival_ns": 3.715523
+          },
+          {
+            "pin": "_22643_/ZN",
+            "cell": "NAND4_X1",
+            "arrival_ns": 3.856608
+          },
+          {
+            "pin": "_22645_/B1",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.864101
+          },
+          {
+            "pin": "_22645_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.9491
+          },
+          {
+            "pin": "_22699_/A1",
+            "cell": "NOR2_X1",
+            "arrival_ns": 3.949414
+          },
+          {
+            "pin": "_22699_/ZN",
+            "cell": "NOR2_X1",
+            "arrival_ns": 3.988719
+          },
+          {
+            "pin": "max_cap1260/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.988997
+          },
+          {
+            "pin": "max_cap1260/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 4.03598
+          },
+          {
+            "pin": "_26605_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 4.036926
+          },
+          {
+            "pin": "_26605_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 4.067556
+          },
+          {
+            "pin": "dpu.rfu.reg_mem[30][27]$_SDFFCE_PN0P_/D",
+            "cell": "DFF_X1",
+            "arrival_ns": 4.067584
+          }
+        ]
+      },
+      {
+        "startpoint": "reset",
+        "endpoint": "dpu.rfu.reg_mem[17][27]$_SDFFCE_PN0P_/D",
+        "slack_ns": 6.131902,
+        "arrival_ns": 4.067251,
+        "points": [
+          {
+            "pin": "reset",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.0
+          },
+          {
+            "pin": "input1/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.000018
+          },
+          {
+            "pin": "input1/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.043616
+          },
+          {
+            "pin": "_15385_/A",
+            "cell": "AOI211_X2",
+            "arrival_ns": 2.045986
+          },
+          {
+            "pin": "_15385_/ZN",
+            "cell": "AOI211_X2",
+            "arrival_ns": 2.130617
+          },
+          {
+            "pin": "_15424_/A2",
+            "cell": "AND2_X1",
+            "arrival_ns": 2.130726
+          },
+          {
+            "pin": "_15424_/ZN",
+            "cell": "AND2_X1",
+            "arrival_ns": 2.197984
+          },
+          {
+            "pin": "_16101_/A3",
+            "cell": "OAI33_X1",
+            "arrival_ns": 2.198503
+          },
+          {
+            "pin": "_16101_/ZN",
+            "cell": "OAI33_X1",
+            "arrival_ns": 2.244556
+          },
+          {
+            "pin": "_16103_/A2",
+            "cell": "NOR2_X4",
+            "arrival_ns": 2.244802
+          },
+          {
+            "pin": "_16103_/ZN",
+            "cell": "NOR2_X4",
+            "arrival_ns": 2.388833
+          },
+          {
+            "pin": "_16104_/A",
+            "cell": "INV_X4",
+            "arrival_ns": 2.392033
+          },
+          {
+            "pin": "_16104_/ZN",
+            "cell": "INV_X4",
+            "arrival_ns": 2.456499
+          },
+          {
+            "pin": "_27105_/B",
+            "cell": "HA_X1",
+            "arrival_ns": 2.458097
+          },
+          {
+            "pin": "_27105_/CO",
+            "cell": "HA_X1",
+            "arrival_ns": 2.513354
+          },
+          {
+            "pin": "_26933_/A",
+            "cell": "FA_X1",
+            "arrival_ns": 2.513464
+          },
+          {
+            "pin": "_26933_/CO",
+            "cell": "FA_X1",
+            "arrival_ns": 2.593179
+          },
+          {
+            "pin": "_18992_/A2",
+            "cell": "OR2_X1",
+            "arrival_ns": 2.593342
+          },
+          {
+            "pin": "_18992_/ZN",
+            "cell": "OR2_X1",
+            "arrival_ns": 2.645714
+          },
+          {
+            "pin": "_18993_/B2",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.645739
+          },
+          {
+            "pin": "_18993_/ZN",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.69951
+          },
+          {
+            "pin": "_19434_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.699847
+          },
+          {
+            "pin": "_19434_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.725626
+          },
+          {
+            "pin": "_19435_/B2",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.725708
+          },
+          {
+            "pin": "_19435_/ZN",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.771119
+          },
+          {
+            "pin": "_19436_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.771281
+          },
+          {
+            "pin": "_19436_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.800212
+          },
+          {
+            "pin": "_19437_/B2",
+            "cell": "AOI22_X1",
+            "arrival_ns": 2.800425
+          },
+          {
+            "pin": "_19437_/ZN",
+            "cell": "AOI22_X1",
+            "arrival_ns": 2.883806
+          },
+          {
+            "pin": "_19438_/B2",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.884343
+          },
+          {
+            "pin": "_19438_/ZN",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.92178
+          },
+          {
+            "pin": "_19441_/C1",
+            "cell": "OAI211_X2",
+            "arrival_ns": 2.922221
+          },
+          {
+            "pin": "_19441_/ZN",
+            "cell": "OAI211_X2",
+            "arrival_ns": 2.95821
+          },
+          {
+            "pin": "_19453_/A2",
+            "cell": "NAND4_X1",
+            "arrival_ns": 2.95845
+          },
+          {
+            "pin": "_19453_/ZN",
+            "cell": "NAND4_X1",
+            "arrival_ns": 2.990297
+          },
+          {
+            "pin": "_19465_/A1",
+            "cell": "NAND3_X1",
+            "arrival_ns": 2.990351
+          },
+          {
+            "pin": "_19465_/ZN",
+            "cell": "NAND3_X1",
+            "arrival_ns": 3.01599
+          },
+          {
+            "pin": "_19471_/A",
+            "cell": "OAI221_X1",
+            "arrival_ns": 3.016054
+          },
+          {
+            "pin": "_19471_/ZN",
+            "cell": "OAI221_X1",
+            "arrival_ns": 3.056258
+          },
+          {
+            "pin": "_19473_/B1",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.056352
+          },
+          {
+            "pin": "_19473_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.08641
+          },
+          {
+            "pin": "_19474_/A2",
+            "cell": "AND2_X1",
+            "arrival_ns": 3.086442
+          },
+          {
+            "pin": "_19474_/ZN",
+            "cell": "AND2_X1",
+            "arrival_ns": 3.118529
+          },
+          {
+            "pin": "_19478_/A1",
+            "cell": "OR2_X1",
+            "arrival_ns": 3.11856
+          },
+          {
+            "pin": "_19478_/ZN",
+            "cell": "OR2_X1",
+            "arrival_ns": 3.15071
+          },
+          {
+            "pin": "_19479_/A4",
+            "cell": "NAND4_X2",
+            "arrival_ns": 3.150997
+          },
+          {
+            "pin": "_19479_/ZN",
+            "cell": "NAND4_X2",
+            "arrival_ns": 3.269086
+          },
+          {
+            "pin": "_22188_/A1",
+            "cell": "NOR2_X2",
+            "arrival_ns": 3.276829
+          },
+          {
+            "pin": "_22188_/ZN",
+            "cell": "NOR2_X2",
+            "arrival_ns": 3.424758
+          },
+          {
+            "pin": "place915/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.428421
+          },
+          {
+            "pin": "place915/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.555993
+          },
+          {
+            "pin": "place914/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.560666
+          },
+          {
+            "pin": "place914/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.633616
+          },
+          {
+            "pin": "_22637_/B1",
+            "cell": "AOI221_X1",
+            "arrival_ns": 3.639792
+          },
+          {
+            "pin": "_22637_/ZN",
+            "cell": "AOI221_X1",
+            "arrival_ns": 3.678056
+          },
+          {
+            "pin": "_22642_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.678128
+          },
+          {
+            "pin": "_22642_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.715498
+          },
+          {
+            "pin": "_22643_/A4",
+            "cell": "NAND4_X1",
+            "arrival_ns": 3.715523
+          },
+          {
+            "pin": "_22643_/ZN",
+            "cell": "NAND4_X1",
+            "arrival_ns": 3.856608
+          },
+          {
+            "pin": "_22645_/B1",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.864101
+          },
+          {
+            "pin": "_22645_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.9491
+          },
+          {
+            "pin": "_22699_/A1",
+            "cell": "NOR2_X1",
+            "arrival_ns": 3.949414
+          },
+          {
+            "pin": "_22699_/ZN",
+            "cell": "NOR2_X1",
+            "arrival_ns": 3.988719
+          },
+          {
+            "pin": "max_cap1260/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.988997
+          },
+          {
+            "pin": "max_cap1260/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 4.03598
+          },
+          {
+            "pin": "_25835_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 4.036903
+          },
+          {
+            "pin": "_25835_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 4.067215
+          },
+          {
+            "pin": "dpu.rfu.reg_mem[17][27]$_SDFFCE_PN0P_/D",
+            "cell": "DFF_X1",
+            "arrival_ns": 4.067251
+          }
+        ]
+      },
+      {
+        "startpoint": "reset",
+        "endpoint": "dpu.rfu.reg_mem[2][27]$_SDFFCE_PN0P_/D",
+        "slack_ns": 6.132213,
+        "arrival_ns": 4.066881,
+        "points": [
+          {
+            "pin": "reset",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.0
+          },
+          {
+            "pin": "input1/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.000018
+          },
+          {
+            "pin": "input1/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.043616
+          },
+          {
+            "pin": "_15385_/A",
+            "cell": "AOI211_X2",
+            "arrival_ns": 2.045986
+          },
+          {
+            "pin": "_15385_/ZN",
+            "cell": "AOI211_X2",
+            "arrival_ns": 2.130617
+          },
+          {
+            "pin": "_15424_/A2",
+            "cell": "AND2_X1",
+            "arrival_ns": 2.130726
+          },
+          {
+            "pin": "_15424_/ZN",
+            "cell": "AND2_X1",
+            "arrival_ns": 2.197984
+          },
+          {
+            "pin": "_16101_/A3",
+            "cell": "OAI33_X1",
+            "arrival_ns": 2.198503
+          },
+          {
+            "pin": "_16101_/ZN",
+            "cell": "OAI33_X1",
+            "arrival_ns": 2.244556
+          },
+          {
+            "pin": "_16103_/A2",
+            "cell": "NOR2_X4",
+            "arrival_ns": 2.244802
+          },
+          {
+            "pin": "_16103_/ZN",
+            "cell": "NOR2_X4",
+            "arrival_ns": 2.388833
+          },
+          {
+            "pin": "_16104_/A",
+            "cell": "INV_X4",
+            "arrival_ns": 2.392033
+          },
+          {
+            "pin": "_16104_/ZN",
+            "cell": "INV_X4",
+            "arrival_ns": 2.456499
+          },
+          {
+            "pin": "_27105_/B",
+            "cell": "HA_X1",
+            "arrival_ns": 2.458097
+          },
+          {
+            "pin": "_27105_/CO",
+            "cell": "HA_X1",
+            "arrival_ns": 2.513354
+          },
+          {
+            "pin": "_26933_/A",
+            "cell": "FA_X1",
+            "arrival_ns": 2.513464
+          },
+          {
+            "pin": "_26933_/CO",
+            "cell": "FA_X1",
+            "arrival_ns": 2.593179
+          },
+          {
+            "pin": "_18992_/A2",
+            "cell": "OR2_X1",
+            "arrival_ns": 2.593342
+          },
+          {
+            "pin": "_18992_/ZN",
+            "cell": "OR2_X1",
+            "arrival_ns": 2.645714
+          },
+          {
+            "pin": "_18993_/B2",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.645739
+          },
+          {
+            "pin": "_18993_/ZN",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.69951
+          },
+          {
+            "pin": "_19434_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.699847
+          },
+          {
+            "pin": "_19434_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.725626
+          },
+          {
+            "pin": "_19435_/B2",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.725708
+          },
+          {
+            "pin": "_19435_/ZN",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.771119
+          },
+          {
+            "pin": "_19436_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.771281
+          },
+          {
+            "pin": "_19436_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.800212
+          },
+          {
+            "pin": "_19437_/B2",
+            "cell": "AOI22_X1",
+            "arrival_ns": 2.800425
+          },
+          {
+            "pin": "_19437_/ZN",
+            "cell": "AOI22_X1",
+            "arrival_ns": 2.883806
+          },
+          {
+            "pin": "_19438_/B2",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.884343
+          },
+          {
+            "pin": "_19438_/ZN",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.92178
+          },
+          {
+            "pin": "_19441_/C1",
+            "cell": "OAI211_X2",
+            "arrival_ns": 2.922221
+          },
+          {
+            "pin": "_19441_/ZN",
+            "cell": "OAI211_X2",
+            "arrival_ns": 2.95821
+          },
+          {
+            "pin": "_19453_/A2",
+            "cell": "NAND4_X1",
+            "arrival_ns": 2.95845
+          },
+          {
+            "pin": "_19453_/ZN",
+            "cell": "NAND4_X1",
+            "arrival_ns": 2.990297
+          },
+          {
+            "pin": "_19465_/A1",
+            "cell": "NAND3_X1",
+            "arrival_ns": 2.990351
+          },
+          {
+            "pin": "_19465_/ZN",
+            "cell": "NAND3_X1",
+            "arrival_ns": 3.01599
+          },
+          {
+            "pin": "_19471_/A",
+            "cell": "OAI221_X1",
+            "arrival_ns": 3.016054
+          },
+          {
+            "pin": "_19471_/ZN",
+            "cell": "OAI221_X1",
+            "arrival_ns": 3.056258
+          },
+          {
+            "pin": "_19473_/B1",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.056352
+          },
+          {
+            "pin": "_19473_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.08641
+          },
+          {
+            "pin": "_19474_/A2",
+            "cell": "AND2_X1",
+            "arrival_ns": 3.086442
+          },
+          {
+            "pin": "_19474_/ZN",
+            "cell": "AND2_X1",
+            "arrival_ns": 3.118529
+          },
+          {
+            "pin": "_19478_/A1",
+            "cell": "OR2_X1",
+            "arrival_ns": 3.11856
+          },
+          {
+            "pin": "_19478_/ZN",
+            "cell": "OR2_X1",
+            "arrival_ns": 3.15071
+          },
+          {
+            "pin": "_19479_/A4",
+            "cell": "NAND4_X2",
+            "arrival_ns": 3.150997
+          },
+          {
+            "pin": "_19479_/ZN",
+            "cell": "NAND4_X2",
+            "arrival_ns": 3.269086
+          },
+          {
+            "pin": "_22188_/A1",
+            "cell": "NOR2_X2",
+            "arrival_ns": 3.276829
+          },
+          {
+            "pin": "_22188_/ZN",
+            "cell": "NOR2_X2",
+            "arrival_ns": 3.424758
+          },
+          {
+            "pin": "place915/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.428421
+          },
+          {
+            "pin": "place915/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.555993
+          },
+          {
+            "pin": "place914/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.560666
+          },
+          {
+            "pin": "place914/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.633616
+          },
+          {
+            "pin": "_22637_/B1",
+            "cell": "AOI221_X1",
+            "arrival_ns": 3.639792
+          },
+          {
+            "pin": "_22637_/ZN",
+            "cell": "AOI221_X1",
+            "arrival_ns": 3.678056
+          },
+          {
+            "pin": "_22642_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.678128
+          },
+          {
+            "pin": "_22642_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.715498
+          },
+          {
+            "pin": "_22643_/A4",
+            "cell": "NAND4_X1",
+            "arrival_ns": 3.715523
+          },
+          {
+            "pin": "_22643_/ZN",
+            "cell": "NAND4_X1",
+            "arrival_ns": 3.856608
+          },
+          {
+            "pin": "_22645_/B1",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.864101
+          },
+          {
+            "pin": "_22645_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.9491
+          },
+          {
+            "pin": "_22699_/A1",
+            "cell": "NOR2_X1",
+            "arrival_ns": 3.949414
+          },
+          {
+            "pin": "_22699_/ZN",
+            "cell": "NOR2_X1",
+            "arrival_ns": 3.988719
+          },
+          {
+            "pin": "max_cap1260/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.988997
+          },
+          {
+            "pin": "max_cap1260/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 4.03598
+          },
+          {
+            "pin": "_24463_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 4.036736
+          },
+          {
+            "pin": "_24463_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 4.066849
+          },
+          {
+            "pin": "dpu.rfu.reg_mem[2][27]$_SDFFCE_PN0P_/D",
+            "cell": "DFF_X1",
+            "arrival_ns": 4.066881
+          }
+        ]
+      },
+      {
+        "startpoint": "reset",
+        "endpoint": "dpu.rfu.reg_mem[3][27]$_SDFFCE_PN0P_/D",
+        "slack_ns": 6.132843,
+        "arrival_ns": 4.066794,
+        "points": [
+          {
+            "pin": "reset",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.0
+          },
+          {
+            "pin": "input1/A",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.000018
+          },
+          {
+            "pin": "input1/Z",
+            "cell": "BUF_X1",
+            "arrival_ns": 2.043616
+          },
+          {
+            "pin": "_15385_/A",
+            "cell": "AOI211_X2",
+            "arrival_ns": 2.045986
+          },
+          {
+            "pin": "_15385_/ZN",
+            "cell": "AOI211_X2",
+            "arrival_ns": 2.130617
+          },
+          {
+            "pin": "_15424_/A2",
+            "cell": "AND2_X1",
+            "arrival_ns": 2.130726
+          },
+          {
+            "pin": "_15424_/ZN",
+            "cell": "AND2_X1",
+            "arrival_ns": 2.197984
+          },
+          {
+            "pin": "_16101_/A3",
+            "cell": "OAI33_X1",
+            "arrival_ns": 2.198503
+          },
+          {
+            "pin": "_16101_/ZN",
+            "cell": "OAI33_X1",
+            "arrival_ns": 2.244556
+          },
+          {
+            "pin": "_16103_/A2",
+            "cell": "NOR2_X4",
+            "arrival_ns": 2.244802
+          },
+          {
+            "pin": "_16103_/ZN",
+            "cell": "NOR2_X4",
+            "arrival_ns": 2.388833
+          },
+          {
+            "pin": "_16104_/A",
+            "cell": "INV_X4",
+            "arrival_ns": 2.392033
+          },
+          {
+            "pin": "_16104_/ZN",
+            "cell": "INV_X4",
+            "arrival_ns": 2.456499
+          },
+          {
+            "pin": "_27105_/B",
+            "cell": "HA_X1",
+            "arrival_ns": 2.458097
+          },
+          {
+            "pin": "_27105_/CO",
+            "cell": "HA_X1",
+            "arrival_ns": 2.513354
+          },
+          {
+            "pin": "_26933_/A",
+            "cell": "FA_X1",
+            "arrival_ns": 2.513464
+          },
+          {
+            "pin": "_26933_/CO",
+            "cell": "FA_X1",
+            "arrival_ns": 2.593179
+          },
+          {
+            "pin": "_18992_/A2",
+            "cell": "OR2_X1",
+            "arrival_ns": 2.593342
+          },
+          {
+            "pin": "_18992_/ZN",
+            "cell": "OR2_X1",
+            "arrival_ns": 2.645714
+          },
+          {
+            "pin": "_18993_/B2",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.645739
+          },
+          {
+            "pin": "_18993_/ZN",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.69951
+          },
+          {
+            "pin": "_19434_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.699847
+          },
+          {
+            "pin": "_19434_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.725626
+          },
+          {
+            "pin": "_19435_/B2",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.725708
+          },
+          {
+            "pin": "_19435_/ZN",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.771119
+          },
+          {
+            "pin": "_19436_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.771281
+          },
+          {
+            "pin": "_19436_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 2.800212
+          },
+          {
+            "pin": "_19437_/B2",
+            "cell": "AOI22_X1",
+            "arrival_ns": 2.800425
+          },
+          {
+            "pin": "_19437_/ZN",
+            "cell": "AOI22_X1",
+            "arrival_ns": 2.883806
+          },
+          {
+            "pin": "_19438_/B2",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.884343
+          },
+          {
+            "pin": "_19438_/ZN",
+            "cell": "AOI21_X1",
+            "arrival_ns": 2.92178
+          },
+          {
+            "pin": "_19441_/C1",
+            "cell": "OAI211_X2",
+            "arrival_ns": 2.922221
+          },
+          {
+            "pin": "_19441_/ZN",
+            "cell": "OAI211_X2",
+            "arrival_ns": 2.95821
+          },
+          {
+            "pin": "_19453_/A2",
+            "cell": "NAND4_X1",
+            "arrival_ns": 2.95845
+          },
+          {
+            "pin": "_19453_/ZN",
+            "cell": "NAND4_X1",
+            "arrival_ns": 2.990297
+          },
+          {
+            "pin": "_19465_/A1",
+            "cell": "NAND3_X1",
+            "arrival_ns": 2.990351
+          },
+          {
+            "pin": "_19465_/ZN",
+            "cell": "NAND3_X1",
+            "arrival_ns": 3.01599
+          },
+          {
+            "pin": "_19471_/A",
+            "cell": "OAI221_X1",
+            "arrival_ns": 3.016054
+          },
+          {
+            "pin": "_19471_/ZN",
+            "cell": "OAI221_X1",
+            "arrival_ns": 3.056258
+          },
+          {
+            "pin": "_19473_/B1",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.056352
+          },
+          {
+            "pin": "_19473_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.08641
+          },
+          {
+            "pin": "_19474_/A2",
+            "cell": "AND2_X1",
+            "arrival_ns": 3.086442
+          },
+          {
+            "pin": "_19474_/ZN",
+            "cell": "AND2_X1",
+            "arrival_ns": 3.118529
+          },
+          {
+            "pin": "_19478_/A1",
+            "cell": "OR2_X1",
+            "arrival_ns": 3.11856
+          },
+          {
+            "pin": "_19478_/ZN",
+            "cell": "OR2_X1",
+            "arrival_ns": 3.15071
+          },
+          {
+            "pin": "_19479_/A4",
+            "cell": "NAND4_X2",
+            "arrival_ns": 3.150997
+          },
+          {
+            "pin": "_19479_/ZN",
+            "cell": "NAND4_X2",
+            "arrival_ns": 3.269086
+          },
+          {
+            "pin": "_22188_/A1",
+            "cell": "NOR2_X2",
+            "arrival_ns": 3.276829
+          },
+          {
+            "pin": "_22188_/ZN",
+            "cell": "NOR2_X2",
+            "arrival_ns": 3.424758
+          },
+          {
+            "pin": "place915/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.428421
+          },
+          {
+            "pin": "place915/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.555993
+          },
+          {
+            "pin": "place914/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.560666
+          },
+          {
+            "pin": "place914/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.633616
+          },
+          {
+            "pin": "_22637_/B1",
+            "cell": "AOI221_X1",
+            "arrival_ns": 3.639792
+          },
+          {
+            "pin": "_22637_/ZN",
+            "cell": "AOI221_X1",
+            "arrival_ns": 3.678056
+          },
+          {
+            "pin": "_22642_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.678128
+          },
+          {
+            "pin": "_22642_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.715498
+          },
+          {
+            "pin": "_22643_/A4",
+            "cell": "NAND4_X1",
+            "arrival_ns": 3.715523
+          },
+          {
+            "pin": "_22643_/ZN",
+            "cell": "NAND4_X1",
+            "arrival_ns": 3.856608
+          },
+          {
+            "pin": "_22645_/B1",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.864101
+          },
+          {
+            "pin": "_22645_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 3.9491
+          },
+          {
+            "pin": "_22699_/A1",
+            "cell": "NOR2_X1",
+            "arrival_ns": 3.949414
+          },
+          {
+            "pin": "_22699_/ZN",
+            "cell": "NOR2_X1",
+            "arrival_ns": 3.988719
+          },
+          {
+            "pin": "max_cap1260/A",
+            "cell": "BUF_X2",
+            "arrival_ns": 3.988997
+          },
+          {
+            "pin": "max_cap1260/Z",
+            "cell": "BUF_X2",
+            "arrival_ns": 4.03598
+          },
+          {
+            "pin": "_24557_/B2",
+            "cell": "OAI21_X1",
+            "arrival_ns": 4.036808
+          },
+          {
+            "pin": "_24557_/ZN",
+            "cell": "OAI21_X1",
+            "arrival_ns": 4.066775
+          },
+          {
+            "pin": "dpu.rfu.reg_mem[3][27]$_SDFFCE_PN0P_/D",
+            "cell": "DFF_X1",
+            "arrival_ns": 4.066794
+          }
+        ]
+      }
+    ],
+    "hold": [
+      {
+        "startpoint": "dpu.rfu.reg_mem[19][23]$_SDFFCE_PN0P_/Q",
+        "endpoint": "dpu.rfu.reg_mem[19][23]$_SDFFCE_PN0P_/D",
+        "slack_ns": 0.104052,
+        "arrival_ns": 0.347196,
+        "points": [
+          {
+            "pin": "dpu.rfu.reg_mem[19][23]$_SDFFCE_PN0P_/Q",
+            "cell": "DFF_X1",
+            "arrival_ns": 0.324634
+          },
+          {
+            "pin": "_16428_/A",
+            "cell": "INV_X1",
+            "arrival_ns": 0.324665
+          },
+          {
+            "pin": "_16428_/ZN",
+            "cell": "INV_X1",
+            "arrival_ns": 0.339458
+          },
+          {
+            "pin": "_25947_/A1",
+            "cell": "NOR2_X1",
+            "arrival_ns": 0.339488
+          },
+          {
+            "pin": "_25947_/ZN",
+            "cell": "NOR2_X1",
+            "arrival_ns": 0.34716
+          },
+          {
+            "pin": "dpu.rfu.reg_mem[19][23]$_SDFFCE_PN0P_/D",
+            "cell": "DFF_X1",
+            "arrival_ns": 0.347196
+          }
+        ]
+      },
+      {
+        "startpoint": "dpu.rfu.reg_mem[18][23]$_SDFFCE_PN0P_/Q",
+        "endpoint": "dpu.rfu.reg_mem[18][23]$_SDFFCE_PN0P_/D",
+        "slack_ns": 0.10413,
+        "arrival_ns": 0.347248,
+        "points": [
+          {
+            "pin": "dpu.rfu.reg_mem[18][23]$_SDFFCE_PN0P_/Q",
+            "cell": "DFF_X1",
+            "arrival_ns": 0.324616
+          },
+          {
+            "pin": "_16427_/A",
+            "cell": "INV_X1",
+            "arrival_ns": 0.324641
+          },
+          {
+            "pin": "_16427_/ZN",
+            "cell": "INV_X1",
+            "arrival_ns": 0.339384
+          },
+          {
+            "pin": "_25910_/A1",
+            "cell": "NOR2_X1",
+            "arrival_ns": 0.339416
+          },
+          {
+            "pin": "_25910_/ZN",
+            "cell": "NOR2_X1",
+            "arrival_ns": 0.347206
+          },
+          {
+            "pin": "dpu.rfu.reg_mem[18][23]$_SDFFCE_PN0P_/D",
+            "cell": "DFF_X1",
+            "arrival_ns": 0.347248
+          }
+        ]
+      },
+      {
+        "startpoint": "dpu.rfu.reg_mem[19][17]$_SDFFCE_PN0P_/Q",
+        "endpoint": "dpu.rfu.reg_mem[19][17]$_SDFFCE_PN0P_/D",
+        "slack_ns": 0.10464,
+        "arrival_ns": 0.341013,
+        "points": [
+          {
+            "pin": "dpu.rfu.reg_mem[19][17]$_SDFFCE_PN0P_/Q",
+            "cell": "DFF_X1",
+            "arrival_ns": 0.317822
+          },
+          {
+            "pin": "_16205_/A",
+            "cell": "INV_X1",
+            "arrival_ns": 0.317857
+          },
+          {
+            "pin": "_16205_/ZN",
+            "cell": "INV_X1",
+            "arrival_ns": 0.333344
+          },
+          {
+            "pin": "_25953_/A1",
+            "cell": "NOR2_X1",
+            "arrival_ns": 0.333412
+          },
+          {
+            "pin": "_25953_/ZN",
+            "cell": "NOR2_X1",
+            "arrival_ns": 0.340997
+          },
+          {
+            "pin": "dpu.rfu.reg_mem[19][17]$_SDFFCE_PN0P_/D",
+            "cell": "DFF_X1",
+            "arrival_ns": 0.341013
+          }
+        ]
+      }
+    ],
+    "parasitics": "spef"
+  },
+  "notes": [
+    "Power is an OpenSTA estimate at the typical corner with default switching activity; it is not measured silicon power."
+  ],
+  "error": null,
+  "gds": "/Volumes/workplace/OpenPPA/runs/riscv-baseline/results/nangate45/riscv/base/6_final.gds",
+  "baseline_name": "riscv",
+  "baseline_saved_at": "2026-12-01T09:11:47+00:00"
+}

@@ -1,0 +1,20 @@
+# Design A: the original synchronous FIFO (fill-level counter).
+design_name: fifo
+label: baseline
+description: 16 x 8 synchronous FIFO, count register drives full/empty
+top_module: fifo_system_top
+verilog_files:
+  - ../designs/fifo/baseline/rtl/sync_fifo.v
+  - ../designs/fifo/baseline/rtl/fifo_system_top.v
+top_parameters:
+  WIDTH: 8
+  DEPTH: 16
+clock_port: clk
+clock_period: 10.0          # ns
+platform: nangate45
+run_synthesis: true
+run_physical_design: true
+implementation:
+  core_utilization: 40      # percent
+  place_density: 0.60
+timeout_minutes: 60
